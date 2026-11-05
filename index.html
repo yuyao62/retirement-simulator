@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="免費的退休資產生存模擬器。自行輸入本金、退休金、生活費與報酬率，比較三種現金策略、歷史情境與蒙地卡羅測試。">
+  <title>退休資產生存模擬器｜自行輸入、即時計算</title>
+  <style>
+    :root{color-scheme:light;--bg:#f4f7fb;--paper:#fff;--ink:#183048;--sub:#607287;--line:#dbe5ef;--teal:#007e86;--teal2:#e0f4f1;--blue:#3265c7;--gold:#a46e20;--red:#cc5264;--shadow:0 8px 30px rgba(16,40,63,.07)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}.container{max-width:1480px;margin:auto;padding:0 24px}
+    header{background:linear-gradient(112deg,#0d3247,#075963 75%,#0c777c);color:#fff;padding:38px 0 40px}header .eyebrow{color:#a1e8e5;font-weight:800;letter-spacing:.16em;font-size:12px}h1{font-size:clamp(28px,3.5vw,44px);letter-spacing:-.03em;line-height:1.2;margin:8px 0 12px}header p{margin:0;max-width:800px;opacity:.9;font-size:15px}.hero-tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.hero-tags span{border:1px solid #ffffff47;border-radius:999px;padding:5px 12px;color:#e8ffff;font-size:12px}
+    .layout{display:grid;grid-template-columns:minmax(280px,360px) minmax(0,1fr);gap:22px;margin-top:24px;margin-bottom:55px;align-items:start}.sidebar{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto;scrollbar-width:thin}.panel,.setting-group{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}.setting-group{padding:18px;margin-bottom:12px}.setting-group h2{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px}.setting-group h2 span{display:inline-flex;width:25px;height:25px;justify-content:center;align-items:center;border-radius:8px;background:var(--teal2);font-size:13px;color:var(--teal)}.field{display:block;margin-bottom:12px}.field:last-child{margin-bottom:0}.field>span{display:block;font-size:12px;font-weight:650;color:#405a6b;margin:0 0 4px}.inputwrap{display:flex;align-items:center;overflow:hidden;border-radius:9px;border:1px solid #cbd7e3;background:#fff;transition:border-color .2s}.inputwrap:focus-within{border-color:#00868d;box-shadow:0 0 0 3px #00868d19}.inputwrap input,.inputwrap select{width:100%;min-width:0;border:0;background:transparent;padding:9px 10px;color:#14304d;outline:0;font-weight:650;min-height:41px}.inputwrap small{color:#718599;background:#f5f8fa;padding:11px 10px;font-size:11px;white-space:nowrap;border-left:1px solid #e2eaf1}.inputwrap select{appearance:auto}.helper{font-size:11px;color:var(--sub);margin:8px 0 0}.setting-tools{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:0;border-radius:9px;padding:9px 14px;font-weight:750;font-size:13px}.btn.primary{background:var(--teal);color:white;flex:1}.btn.secondary{background:#eaf0f5;color:#25455e}.btn:hover{filter:brightness(.96)}
+    .main{display:grid;gap:16px}.intro{padding:16px 18px;background:#edf8f8;border:1px solid #cae9e9;border-radius:12px;font-size:13px;color:#2e5860}.section-title{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 16px}.section-title h2{font-size:18px;margin:0}.section-title p{font-size:12px;color:var(--sub);margin:0}.panel{padding:22px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.stat{background:#fff;border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.stat .label{font-size:12px;color:var(--sub)}.stat .value{margin-top:5px;font-size:clamp(17px,2.1vw,25px);font-weight:850;letter-spacing:-.03em;overflow-wrap:anywhere}.stat .note{font-size:11px;color:var(--sub);margin-top:3px}.accent{color:var(--teal)}.warning{color:var(--red)}.graph-controls{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.switch{background:#edf2f7;color:#547084;border:0;border-radius:6px;padding:6px 10px;font-size:12px}.switch.active{background:#d5eeec;color:#005f65;font-weight:800}.chart-box{width:100%;height:290px;position:relative}.chart-box canvas{width:100%;height:100%;display:block}.legend{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;font-size:12px;color:var(--sub)}.legend span:before{content:"";display:inline-block;width:13px;height:4px;border-radius:2px;margin:0 7px 2px 0;background:var(--c)}.table-wrap{max-width:100%;overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap;text-align:right}th,td{padding:10px 13px;border-bottom:1px solid #e8edf3}th{background:#eff5f7;color:#446275;font-size:11px;position:sticky;top:0}tr:last-child td{border-bottom:0}th:first-child,td:first-child{text-align:left}tbody tr:nth-child(even){background:#fafcff}tbody tr:hover{background:#edf7fa}td.best{font-weight:800;color:var(--teal)}td.bad{color:var(--red)}.table-caption{margin-top:9px;font-size:11px;color:var(--sub)}.note-list{font-size:12px;color:#566d7c;margin:10px 0 0;padding-left:20px}.note-list li{margin:5px 0}.risk-layout{display:grid;grid-template-columns:1fr 1fr;gap:14px}.risk-card{border:1px solid var(--line);border-radius:12px;padding:16px}.risk-card h3{font-size:14px;margin:0 0 10px}.risk-card strong{font-size:29px;color:var(--teal)}.risk-card small{display:block;font-size:11px;color:var(--sub)}.risk-card dl{display:grid;grid-template-columns:1fr auto;gap:7px;font-size:12px;margin:12px 0 0}.risk-card dt{color:var(--sub)}.risk-card dd{margin:0;font-weight:750}.dangerline{color:var(--red)}.footer{font-size:12px;color:var(--sub);padding-bottom:35px}.footer strong{color:#405968}.status{font-size:12px;color:var(--teal);font-weight:700;align-self:center}.hide{display:none!important}#error{color:var(--red);font-size:13px;font-weight:700;margin:0 0 8px;min-height:0}
+    @media(max-width:1080px){.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.layout{display:block}.sidebar{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.setting-group{margin:0}.setting-tools{grid-column:1/-1}.main{display:grid}}@media(max-width:600px){.container{padding:0 14px}.sidebar{grid-template-columns:1fr}.panel{padding:15px}.stats{gap:8px}.stat{padding:11px}.stat .value{font-size:17px}.risk-layout{grid-template-columns:1fr}.chart-box{height:245px}.section-title{display:block}.graph-controls{margin-top:9px}header{padding:30px 0}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<header><div class="container"><div class="eyebrow">RETIREMENT PLANNING LAB · 免費互動工具</div><h1>退休資產生存模擬器</h1><p>輸入自己的本金、退休生活費、年金和投資假設，立即計算退休資產是否足夠，並比較提領與現金預備金策略。所有計算都在你的瀏覽器完成。</p><div class="hero-tags"><span>✓ 任意輸入金額</span><span>✓ 無須登入</span><span>✓ 不上傳個人資料</span><span>✓ 2001–2025 歷史情境</span><span>✓ 1,000 次蒙地卡羅模擬</span></div></div></header>
+<div class="container layout">
+<aside class="sidebar" id="settings">
+  <section class="setting-group"><h2><span>01</span>資產與累積期</h2>
+    <label class="field"><span>目前年齡</span><div class="inputwrap"><input data-key="startAge" type="number" min="40" max="59" step="1" value="53"><small>歲</small></div></label>
+    <label class="field"><span>目前投資資產（股票／ETF）</span><div class="inputwrap"><input data-key="initialStock" type="number" min="0" step="10000" value="10000000"><small>元</small></div></label>
+    <label class="field"><span>另外準備的現金預備金</span><div class="inputwrap"><input data-key="initialCash" type="number" min="0" step="10000" value="1000000"><small>元</small></div></label>
+    <label class="field"><span>60 歲前每年年初投入</span><div class="inputwrap"><input data-key="contribution" type="number" min="0" step="10000" value="240000"><small>元／年</small></div></label>
+    <label class="field"><span>60 歲前每年假設報酬</span><div class="inputwrap"><input data-key="accReturn" type="number" min="-99" max="100" step="0.5" value="7"><small>%</small></div></label>
+  </section>
+  <section class="setting-group"><h2><span>02</span>退休與生活費</h2>
+    <label class="field"><span>退休年齡</span><div class="inputwrap"><input data-key="retireAge" type="number" min="60" max="65" value="62"><small>歲</small></div></label>
+    <label class="field"><span>模擬至幾歲（含該年度）</span><div class="inputwrap"><input data-key="endAge" type="number" min="70" max="100" value="85"><small>歲</small></div></label>
+    <label class="field"><span>以 60 歲為基準的每年生活費</span><div class="inputwrap"><input data-key="expense" type="number" min="0" step="10000" value="600000"><small>元／年</small></div></label>
+    <label class="field"><span>每年通膨率</span><div class="inputwrap"><input data-key="inflation" type="number" min="0" max="30" step="0.5" value="2"><small>%</small></div></label>
+    <label class="field"><span>年金開始領取年齡</span><div class="inputwrap"><input data-key="pensionAge" type="number" min="60" max="90" value="65"><small>歲</small></div></label>
+    <label class="field"><span>每月年金（合計）</span><div class="inputwrap"><input data-key="pensionMonth" type="number" min="0" step="1000" value="30000"><small>元／月</small></div></label>
+    <label class="field"><span>年金每年跟隨通膨成長</span><div class="inputwrap"><select data-key="pensionInflation"><option value="0">不調整</option><option value="1">每年調整</option></select></div></label>
+  </section>
+  <section class="setting-group"><h2><span>03</span>提領與預備金</h2>
+    <label class="field"><span>退休提領方式</span><div class="inputwrap"><select data-key="withdrawal"><option value="fixed">固定生活費＋通膨</option><option value="four">退休首年股票的 4%＋通膨</option><option value="five">退休首年股票的 5%＋通膨</option><option value="gk">GK 護欄提領</option></select></div></label>
+    <label class="field"><span>正常年度最多補回預備金</span><div class="inputwrap"><input data-key="refillMax" type="number" min="0" step="10000" value="200000"><small>元／年</small></div></label>
+    <label class="field"><span>保留底線（策略 3）</span><div class="inputwrap"><input data-key="floorYears" type="number" min="0" max="10" step="0.5" value="2"><small>年生活費</small></div></label>
+    <label class="field"><span>GK 起始提領率</span><div class="inputwrap"><input data-key="gkRate" type="number" min="0.1" max="20" step="0.1" value="5.2"><small>%</small></div></label>
+    <p class="helper">GK 使用初始提領率 ±20% 護欄、觸發時調整 10%；剩 15 年以下不再下修。年金另外計，不抵 GK 提領額。</p>
+  </section>
+  <section class="setting-group"><h2><span>04</span>市場報酬假設</h2>
+    <label class="field"><span>報酬情境</span><div class="inputwrap"><select data-key="scenario"><option value="historic">歷史報酬輪播</option><option value="optimistic">假設樂觀（含兩次股災）</option><option value="pessimistic">2008 最差起點＋報酬扣減</option><option value="custom">自訂固定報酬＋單次股災</option></select></div></label>
+    <label class="field"><span>報酬來源</span><div class="inputwrap"><select data-key="returnSource"><option value="mix">VT / 0050 依比例</option><option value="vt">僅用 VT／全球股市資料</option><option value="tw">僅用 0050 資料</option></select></div></label>
+    <label class="field"><span>60–69 歲 VT 配置比例</span><div class="inputwrap"><input data-key="vtYoung" type="number" min="0" max="100" step="5" value="60"><small>%</small></div></label>
+    <label class="field"><span>70 歲起 VT 配置比例</span><div class="inputwrap"><input data-key="vtOld" type="number" min="0" max="100" step="5" value="70"><small>%</small></div></label>
+    <label class="field"><span>歷史起始年份</span><div class="inputwrap"><select data-key="historicStart" id="historicStart"></select></div></label>
+    <label class="field"><span>悲觀情境每年額外扣減</span><div class="inputwrap"><input data-key="haircut" type="number" min="0" max="20" step="0.5" value="2"><small>%</small></div></label>
+    <label class="field"><span>自訂每年正常報酬</span><div class="inputwrap"><input data-key="customReturn" type="number" min="-99" max="100" step="0.5" value="6"><small>%</small></div></label>
+    <label class="field"><span>自訂股災發生年齡</span><div class="inputwrap"><input data-key="crashAge" type="number" min="60" max="100" value="68"><small>歲</small></div></label>
+    <label class="field"><span>自訂股災報酬率</span><div class="inputwrap"><input data-key="crashReturn" type="number" min="-99" max="0" value="-30"><small>%</small></div></label>
+  </section>
+  <section class="setting-group"><h2><span>05</span>風險測試</h2>
+    <label class="field"><span>蒙地卡羅隨機種子</span><div class="inputwrap"><input data-key="seed" type="number" min="1" max="999999999" step="1" value="2026"><small>整數</small></div></label>
+    <label class="field"><span>歷史報酬抽樣區塊長度</span><div class="inputwrap"><select data-key="blockLength"><option value="1">1 年（獨立抽樣）</option><option value="5">5 年（保留局部順序）</option></select></div></label>
+    <label class="field"><span>抽樣報酬額外扣減</span><div class="inputwrap"><input data-key="mcHaircut" type="number" min="0" max="20" step="0.5" value="0"><small>%</small></div></label>
+    <p class="helper">風險測試固定執行 1,000 次。改變參數後，按「重新計算」即可更新；也會在停止輸入後自動更新。</p>
+  </section>
+  <div class="setting-tools"><button type="button" class="btn primary" id="calculate">↻ 重新計算</button><button type="button" class="btn secondary" id="reset">重設示範值</button><span id="status" class="status" aria-live="polite"></span></div>
+</aside>
+<main class="main">
+ <div class="intro"><strong>每位使用者都能輸入自己的金額。</strong> 本站的數字僅供示範，可自由覆寫；運算在本機執行，不設帳號、不寄送、不儲存輸入值。模擬是情境推演，不是投資報酬或年金給付保證。</div>
+ <div id="error" role="alert"></div>
+ <section class="stats" aria-label="模擬摘要"><article class="stat"><div class="label">60 歲起始股票資產</div><div class="value" id="kStock">—</div><div class="note">累積期年初投入複利</div></article><article class="stat"><div class="label">模擬最後一年總資產</div><div class="value accent" id="kEnd">—</div><div class="note" id="kEndNote">目前情境 · 策略 1</div></article><article class="stat"><div class="label">退休期間最低總資產</div><div class="value" id="kLow">—</div><div class="note">股票與現金合計</div></article><article class="stat"><div class="label">退休資產是否足額</div><div class="value" id="kStatus">—</div><div class="note" id="kExhaust">按各年度支出需求判斷</div></article></section>
+ <section class="panel"><div class="section-title"><h2>資產變化趨勢</h2><div class="graph-controls"><button type="button" class="switch active" data-chart="total">總資產</button><button type="button" class="switch" data-chart="split">股票與現金</button></div></div><div class="chart-box"><canvas id="assetChart" role="img" aria-label="逐年退休資產變化折線圖"></canvas></div><div class="legend" id="chartLegend"><span style="--c:#007e86">總資產</span></div><p class="table-caption">圖表顯示每年年末資料；模擬最後一年可在左側調整。</p></section>
+ <section class="panel"><div class="section-title"><h2>三種現金提領策略比較</h2><p>相同本金、年金、提領方式及市場報酬</p></div><div class="table-wrap"><table><thead><tr><th>指標</th><th>策略 1｜維持預備金</th><th>策略 2｜先用現金</th><th>策略 3｜保留底線</th></tr></thead><tbody id="compareRows"></tbody></table></div><ul class="note-list"><li>策略 1：下跌年優先使用預備金；反彈首年不補回，往後正報酬年依上限逐步補回。</li><li>策略 2：每年先用現金，現金用完才賣股。</li><li>策略 3：負報酬年只使用高於設定底線的預備金；其他支出依市場情況賣股。</li></ul></section>
+ <section class="panel"><div class="section-title"><h2>各年度收支明細</h2><button type="button" class="btn secondary" id="downloadCsv">下載 CSV</button></div><div class="table-wrap" style="max-height:440px"><table><thead><tr><th>年齡</th><th>年報酬</th><th>生活費／目標提領</th><th>年金</th><th>自有資產支出需求</th><th>股票賣出</th><th>現金支出</th><th>年末股票</th><th>年末現金</th><th>年末總資產</th></tr></thead><tbody id="yearRows"></tbody></table></div><p class="table-caption">明細顯示策略 1；年金僅在退休且達年金起領年齡後計入。因資產不足而無法支付的金額會在風險狀態列標示。</p></section>
+ <section class="panel"><div class="section-title"><h2>風險測試</h2><p>以目前參數、提領方式與策略 1 測試</p></div><div class="risk-layout"><article class="risk-card"><h3>歷史起點輪播 · 25 個起點</h3><strong id="historySuccess">—</strong><small>歷史起點模擬未出現支出缺口的比例</small><dl><dt>最差期末總資產</dt><dd id="historyWorst">—</dd><dt>期末總資產中位數</dt><dd id="historyMedian">—</dd><dt>最差的 60 歲起點年份</dt><dd id="historyWorstYear">—</dd></dl></article><article class="risk-card"><h3>蒙地卡羅 · 1,000 次</h3><strong id="mcSuccess">—</strong><small>從 Excel 所列歷史年度報酬重抽樣的成功比率</small><dl><dt>期末總資產 P10</dt><dd id="mcP10">—</dd><dt>期末總資產中位數</dt><dd id="mcMedian">—</dd><dt>期末總資產 P90</dt><dd id="mcP90">—</dd></dl></article></div><p class="table-caption">抽樣保留原始 Excel 報酬資料作為模擬基礎，不代表未來出現機率，也不包含交易成本、稅負、追蹤誤差及法規改變。</p></section>
+ <section class="panel"><div class="section-title"><h2>模型說明與資料邊界</h2></div><ul class="note-list"><li><strong>沿用概念：</strong>參考「退休生存模擬 v11.xlsx」的累積期、退休生活費、年金、三種現金策略、歷史情境及 GK 護欄規則，改寫為可對外開放的前端試算工具。此版為公開網站模型，與原 Excel 細部公式不保證逐格完全相同。</li><li><strong>歷史資料：</strong>保留原工作簿所列 2001–2025 年 VT／全球股市台幣報酬、0050 含息報酬的情境資料；2008 年以前的 VT／全球股市欄不代表真實 VT 基金完整存續績效，需視為歷史代理資料。</li><li><strong>計算時間：</strong>年初提領／投入，再計當年市場報酬；股票與現金分開管理。60 歲前按固定報酬複利；60 歲後若尚未退休，僅承擔報酬、不提領也不再額外投入。</li><li><strong>費用與年金：</strong>固定生活費以 60 歲為基準按通膨上調；4%／5% 以退休當年年初股票額計算首年支出基準，後續以通膨調整；GK 使用退休當年年初股票加現金的提領率，年金作額外收入。</li><li><strong>資料隱私：</strong>所有計算都在瀏覽器中以 JavaScript 完成，本站沒有伺服器、帳號、分析追蹤程式或雲端儲存；CSV 由瀏覽器直接產生。請勿將私人真實金額提交到公開 GitHub 檔案或討論區。</li></ul></section>
+ <footer class="footer"><strong>退休資產生存模擬器</strong> · 公開免費使用 · 僅供教育與個人規劃試算，非理財建議。<br>資料來源：使用者提供之《退休生存模擬 v11.xlsx》模型及其中 2001–2025 年情境數列（未經獨立驗證）。</footer>
+</main></div>
+<script>
+'use strict';
+// Public historical-return assumptions transcribed from the supplied workbook; NOT personal holdings.
+const historical = [
+ [2001,-.1112121212,.1900],[2002,-.1987642857,-.1800],[2003,.3103079137,.3500],
+ [2004,.08216127134,.0562],[2005,.1402819549,.1003],[2006,.2007914764,.2112],
+ [2007,.1115177914,.1031],[2008,-.4145166461,-.4332],[2009,.2934817407,.7500],
+ [2010,.02859912582,.1313],[2011,-.03848266392,-.1581],[2012,.1230462351,.1192],
+ [2013,.2621900826,.1168],[2014,.1038134228,.1666],[2015,.01636380832,-.0628],
+ [2016,.06682302772,.1965],[2017,.151277881,.1814],[2018,-.07140837521,-.0494],
+ [2019,.2380286365,.3352],[2020,.108611074,.3114],[2021,.1492127809,.2192],
+ [2022,-.09056699169,-.2137],[2023,.2211917942,.2745],[2024,.2423129473,.4864],
+ [2025,.1739646126,.3686]
+];
+const fields=[...document.querySelectorAll('[data-key]')];
+const defaults=Object.fromEntries(fields.map(el=>[el.dataset.key,el.value]));
+const $=s=>document.querySelector(s);
+const fmt=n=>new Intl.NumberFormat('zh-TW',{maximumFractionDigits:0}).format(Math.round(n));
+const money=n=>Number.isFinite(n)?'NT$ '+fmt(n):'—';
+const pct=n=>Number.isFinite(n)?(n*100).toFixed(1)+'%':'—';
+const safe=n=>Math.max(0,Math.min(1e15,n));
+const int=n=>Math.round(n);
+let activeChart='total',latest=null,resizeToken;
+for(let y=2001;y<=2025;y++){const o=document.createElement('option');o.value=y;o.textContent=y+' 年';$('#historicStart').appendChild(o)}
+$('#historicStart').value='2001';defaults.historicStart='2001';
+function getParams(){const p={};for(const f of fields){p[f.dataset.key]=f.tagName==='SELECT'&&['withdrawal','scenario','returnSource'].includes(f.dataset.key)?f.value:Number(f.value)}
+ const checks=[['startAge',40,59],['retireAge',60,65],['endAge',70,100],['pensionAge',60,90],['initialStock',0,1e14],['initialCash',0,1e14],['contribution',0,1e13],['expense',0,1e13],['pensionMonth',0,1e12],['refillMax',0,1e13],['floorYears',0,10],['accReturn',-99,100],['inflation',0,30],['vtYoung',0,100],['vtOld',0,100],['historicStart',2001,2025],['haircut',0,20],['customReturn',-99,100],['crashAge',60,100],['crashReturn',-99,0],['seed',1,999999999],['mcHaircut',0,20],['gkRate',.1,20],['blockLength',1,5]];
+ for(const [key,min,max] of checks){if(!Number.isFinite(p[key])||p[key]<min||p[key]>max)throw Error('請確認「'+document.querySelector('[data-key="'+key+'"]').closest('.field').querySelector('span').textContent+'」的輸入值。')}
+ if(p.endAge<p.retireAge)throw Error('最後模擬年齡須大於或等於退休年齡。');
+ for(const key of ['startAge','retireAge','endAge','pensionAge','historicStart','crashAge','seed']){if(!Number.isInteger(p[key]))throw Error('年齡、年份與隨機種子請輸入整數。')}
+ return p;}
+function fraction(age,p){return (age>=70?p.vtOld:p.vtYoung)/100}
+function blendedFromIndex(index,age,p){const row=historical[((index%25)+25)%25];return p.returnSource==='vt'?row[1]:p.returnSource==='tw'?row[2]:fraction(age,p)*row[1]+(1-fraction(age,p))*row[2]}
+function rateFor(age,p,series,offset=0){const i=age-60;
+ if(series){return Math.max(-.99,blendedFromIndex(series[i%series.length],age,p)-p.mcHaircut/100)}
+ if(p.scenario==='historic')return blendedFromIndex((p.historicStart-2001+i)%25,age,p);
+ if(p.scenario==='pessimistic')return Math.max(-.99,blendedFromIndex((2008-2001+i)%25,age,p)-p.haircut/100);
+ if(p.scenario==='custom')return age===p.crashAge?p.crashReturn/100:p.customReturn/100;
+ if(age===62)return -.25;if(age===63)return .15;if(age===70)return -.30;if(age===71)return .18;return .07;
+}
+function simulate(p,strategy=1,series=null,offset=null){
+ let stock=safe(p.initialStock),cash=safe(p.initialCash),miss=0,exhaustAge=null,firstRetStock=null,firstRetTotal=null,gkBase=0,prevGk=0,prevReturn=0,crashWait=false;
+ const infl=p.inflation/100,records=[];
+ for(let age=p.startAge;age<60;age++){stock=safe((stock+p.contribution)*(1+p.accReturn/100))}
+ const stockAt60=stock;
+ for(let age=60;age<=p.endAge;age++){
+  const startStock=stock,startCash=cash,retired=age>=p.retireAge,r=offset!==null?blendedFromIndex((offset+age-60)%25,age,p)-p.mcHaircut/100:rateFor(age,p,series);
+  let living=0,pension=0,need=0,sold=0,cashUsed=0,refill=0,forced=0,yearMiss=0;
+  if(retired){
+   if(firstRetStock===null){firstRetStock=stock;firstRetTotal=stock+cash;gkBase=firstRetTotal*p.gkRate/100;prevGk=gkBase}
+   const yearIdx=age-p.retireAge;
+   pension=age>=p.pensionAge?p.pensionMonth*12*(p.pensionInflation===1?Math.pow(1+infl,age-p.pensionAge):1):0;
+   if(p.withdrawal==='fixed')living=p.expense*Math.pow(1+infl,age-60);
+   else if(p.withdrawal==='four'||p.withdrawal==='five')living=firstRetStock*(p.withdrawal==='four'?.04:.05)*Math.pow(1+infl,yearIdx);
+   else{
+    let candidate=yearIdx===0?gkBase:prevGk*(1+Math.min(.06,infl));
+    if(yearIdx>0&&prevReturn<0&&candidate/Math.max(1,stock+cash)>p.gkRate/100)candidate=prevGk;
+    const withdrawalRate=candidate/Math.max(1,stock+cash),remaining=p.endAge-age;
+    if(withdrawalRate>p.gkRate/100*1.2&&remaining>15)candidate*=.9;
+    else if(withdrawalRate<p.gkRate/100*.8)candidate*=1.1;
+    living=candidate;prevGk=candidate;
+   }
+   need=Math.max(0,living-(p.withdrawal==='gk'?0:pension));
+   // Strategy 1: cash in negative years; no replenishment in first rebound year.
+   // Strategy 2: use cash first regardless of market.
+   // Strategy 3: preserve an adjustable cash floor in negative years.
+   if(strategy===2){cashUsed=Math.min(cash,need)}
+   else if(r<0){const floor=strategy===3?Math.max(0,p.floorYears*need):0;cashUsed=Math.min(need,Math.max(0,cash-floor))}
+   let toSell=need-cashUsed;
+   if(r>=0&&strategy!==2&&cash<p.initialCash&&!crashWait)refill=Math.min(p.refillMax,p.initialCash-cash);
+   sold=Math.min(stock,toSell+refill);
+   const paidFromStocks=Math.min(toSell,sold),actualRefill=Math.max(0,sold-paidFromStocks);
+   yearMiss=Math.max(0,toSell-paidFromStocks);refill=actualRefill;
+   if(r<0)forced=paidFromStocks;
+   cash=safe(cash-cashUsed+refill);stock=safe((stock-sold)*(1+r));
+   miss+=yearMiss;if(yearMiss>.01&&exhaustAge===null)exhaustAge=age;
+   if(strategy!==2){if(r<0)crashWait=true;else if(crashWait)crashWait=false}
+  }else{stock=safe(stock*(1+r))}
+  prevReturn=r;
+  records.push({age,r,retired,startStock,startCash,living,pension,need,sold,cashUsed,refill,forced,stock,cash,total:stock+cash,shortfall:yearMiss});
+ }
+ const totals=records.filter(x=>x.retired).map(x=>x.total);
+ const startRetTotal=records.find(x=>x.retired)?.startStock+(records.find(x=>x.retired)?.startCash||0)||stockAt60+p.initialCash;
+ return {stockAt60,records,final:records.at(-1),min:Math.min(...totals),exhaustAge,miss,success:exhaustAge===null,forced:records.reduce((a,x)=>a+x.forced,0),startRetTotal};
+}
+function median(a){const v=[...a].sort((x,y)=>x-y);return v.length%2?v[(v.length-1)/2]:(v[v.length/2-1]+v[v.length/2])/2}
+function percentile(sorted,q){const a=(sorted.length-1)*q,i=Math.floor(a),f=a-i;return sorted[i]*(1-f)+(sorted[Math.min(i+1,sorted.length-1)]-sorted[i])*f}
+function rng(seed){let state=(int(seed)>>>0)||1;return ()=>{state^=state<<13;state^=state>>>17;state^=state<<5;return(state>>>0)/4294967296}}
+function monteCarlo(p){const random=rng(p.seed),results=[],block=p.blockLength;
+ for(let j=0;j<1000;j++){const seq=[];while(seq.length<=p.endAge-60){const start=Math.floor(random()*25);for(let k=0;k<block;k++)seq.push((start+k)%25)}
+  const out=simulate(p,1,seq);results.push(out)}
+ const endings=results.map(x=>x.final.total).sort((a,b)=>a-b);
+ return {success:results.filter(x=>x.success).length/1000,p10:percentile(endings,.1),p50:percentile(endings,.5),p90:percentile(endings,.9)}
+}
+function historyScan(p){const results=[];for(let i=0;i<25;i++){const out=simulate(p,1,null,i);results.push({year:i+2001,final:out.final.total,success:out.success})}
+ const ascending=[...results].sort((a,b)=>a.final-b.final);return{success:results.filter(x=>x.success).length/25,worst:ascending[0],mid:median(results.map(x=>x.final))}}
+function paintChart(rows){const el=$('#assetChart'),parent=el.parentElement,rect=parent.getBoundingClientRect(),w=Math.max(290,rect.width),h=Math.max(200,rect.height),dpr=Math.min(2,window.devicePixelRatio||1);el.width=Math.round(w*dpr);el.height=Math.round(h*dpr);const ctx=el.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const series=activeChart==='total'?[{name:'總資產',color:'#007e86',data:rows.map(x=>x.total)}]:[{name:'股票',color:'#3265c7',data:rows.map(x=>x.stock)},{name:'預備金',color:'#d79942',data:rows.map(x=>x.cash)}];
+ const max=Math.max(1,...series.flatMap(x=>x.data))*1.12,left=72,right=19,top=20,bottom=38,iw=w-left-right,ih=h-top-bottom;
+ ctx.font='11px system-ui';ctx.textAlign='right';ctx.textBaseline='middle';for(let i=0;i<=4;i++){const val=max*i/4,y=top+ih*(1-i/4);ctx.strokeStyle='#e2e9ef';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(left+iw,y);ctx.stroke();ctx.fillStyle='#6e8597';ctx.fillText(val>=1e8?(val/1e8).toFixed(1)+'億':(val/1e4).toFixed(0)+'萬',left-8,y)}
+ ctx.textAlign='center';ctx.textBaseline='top';for(let i=0;i<rows.length;i++){if(i%Math.max(1,Math.floor(rows.length/6))===0||i===rows.length-1){const x=left+iw*i/Math.max(1,rows.length-1);ctx.fillText(rows[i].age,x,top+ih+11)}}
+ for(const s of series){ctx.beginPath();s.data.forEach((v,i)=>{const x=left+iw*i/Math.max(1,s.data.length-1),y=top+ih*(1-v/max);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)});ctx.strokeStyle=s.color;ctx.lineWidth=2.7;ctx.lineJoin='round';ctx.stroke();s.data.forEach((v,i)=>{if(i===0||i===s.data.length-1){const x=left+iw*i/Math.max(1,s.data.length-1),y=top+ih*(1-v/max);ctx.fillStyle=s.color;ctx.beginPath();ctx.arc(x,y,3.5,0,Math.PI*2);ctx.fill()}})}
+ $('#chartLegend').innerHTML=series.map(s=>`<span style="--c:${s.color}">${s.name}</span>`).join('');
+}
+function paint(p,base,comparisons,history,mc){latest={p,base};
+ $('#kStock').textContent=money(base.stockAt60);$('#kEnd').textContent=money(base.final.total);$('#kEndNote').textContent=p.endAge+' 歲年末 · 策略 1';$('#kLow').textContent=money(base.min);$('#kStatus').textContent=base.success?'足額':'出現缺口';$('#kStatus').className='value '+(base.success?'accent':'warning');$('#kExhaust').textContent=base.success?'模擬期間均能支付年度支出':'首次資金不足：'+base.exhaustAge+' 歲，累計缺口 '+money(base.miss);
+ const points=[['最後一年總資產',o=>money(o.final.total)],['最後一年股票',o=>money(o.final.stock)],['最後一年現金',o=>money(o.final.cash)],['退休期間最低總資產',o=>money(o.min)],['股災年被迫賣股',o=>money(o.forced)],['資產不足年度',o=>o.exhaustAge===null?'無':o.exhaustAge+' 歲']];
+ const best=Math.max(...comparisons.map(o=>o.final.total));$('#compareRows').innerHTML=points.map(([name,get],i)=>'<tr><td>'+name+'</td>'+comparisons.map(o=>'<td class="'+(i===0&&Math.abs(o.final.total-best)<1?'best':o.exhaustAge!==null&&i===5?'bad':'')+'">'+get(o)+'</td>').join('')+'</tr>').join('');
+ $('#yearRows').innerHTML=base.records.map(o=>`<tr><td>${o.age}${o.retired?'':' · 工作'}</td><td class="${o.r<0?'bad':''}">${pct(o.r)}</td><td>${money(o.living)}</td><td>${money(o.pension)}</td><td>${money(o.need)}</td><td>${money(o.sold)}</td><td>${money(o.cashUsed)}</td><td>${money(o.stock)}</td><td>${money(o.cash)}</td><td class="${o.shortfall>.01?'bad':''}">${money(o.total)}</td></tr>`).join('');
+ $('#historySuccess').textContent=pct(history.success);$('#historyWorst').textContent=money(history.worst.final);$('#historyMedian').textContent=money(history.mid);$('#historyWorstYear').textContent=history.worst.year+' 年';
+ $('#mcSuccess').textContent=pct(mc.success);$('#mcP10').textContent=money(mc.p10);$('#mcMedian').textContent=money(mc.p50);$('#mcP90').textContent=money(mc.p90);
+ paintChart(base.records);$('#status').textContent='計算完成';
+}
+function recalc(){try{const p=getParams(),base=simulate(p,1),comparisons=[base,simulate(p,2),simulate(p,3)],history=historyScan(p),mc=monteCarlo(p);$('#error').textContent='';paint(p,base,comparisons,history,mc)}catch(e){$('#error').textContent=e.message||'參數錯誤';$('#status').textContent='請修正輸入'}}
+let debounce;for(const f of fields){f.addEventListener('input',()=>{clearTimeout(debounce);$('#status').textContent='待計算';debounce=setTimeout(recalc,350)});f.addEventListener('change',()=>{clearTimeout(debounce);recalc()})}
+$('#calculate').addEventListener('click',recalc);$('#reset').addEventListener('click',()=>{fields.forEach(f=>{f.value=defaults[f.dataset.key]});recalc()});document.querySelectorAll('[data-chart]').forEach(b=>b.addEventListener('click',()=>{activeChart=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('active',x===b));if(latest)paintChart(latest.base.records)}));
+window.addEventListener('resize',()=>{clearTimeout(resizeToken);resizeToken=setTimeout(()=>{if(latest)paintChart(latest.base.records)},120)});
+$('#downloadCsv').addEventListener('click',()=>{if(!latest)return;const cols=['年齡','年化報酬率','生活費','年金','資產支出需求','股票賣出','現金支出','年末股票','年末現金','年末總資產','當年缺口'];const r=latest.base.records;const data=[cols.join(','),...r.map(x=>[x.age,x.r,x.living,x.pension,x.need,x.sold,x.cashUsed,x.stock,x.cash,x.total,x.shortfall].join(','))].join('\r\n');const blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='退休生存模擬_逐年資料.csv';a.click();URL.revokeObjectURL(url)});
+recalc();
+</script>
+</body></html>
