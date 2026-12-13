@@ -22,7 +22,7 @@
     .risk-card dd{overflow-wrap:anywhere}
     @media(max-width:1080px){.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:900px){.layout{display:block}.sidebar{position:static;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.setting-group{margin:0}.setting-tools{grid-column:1/-1}.main{display:grid}}@media(max-width:600px){.container{padding:0 14px}.sidebar{grid-template-columns:1fr}.panel{padding:15px}.stats{gap:8px}.stat{padding:11px}.stat .value{font-size:17px}.risk-layout{grid-template-columns:1fr}.chart-box{height:245px}.section-title{display:block}.graph-controls{margin-top:9px}header{padding:30px 0}}
     @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+  [hidden]{display:none!important}</style>
 </head>
 <body>
 <header><div class="container"><div class="eyebrow">RETIREMENT PLANNING LAB · 免費互動工具</div><h1>退休資產生存模擬器</h1><p>輸入自己的本金、退休生活費、年金和投資假設，立即計算退休資產是否足夠，並比較提領與現金預備金策略。所有計算都在你的瀏覽器完成。</p><div class="hero-tags"><span>✓ 任意輸入金額</span><span>✓ 無須登入</span><span>✓ 不上傳個人資料</span><span>✓ 2001–2025 歷史情境</span><span>✓ 1,000 次蒙地卡羅模擬</span></div></div></header>
@@ -74,7 +74,7 @@
  <div class="intro"><strong>每位使用者都能輸入自己的金額。</strong> 本站的數字僅供示範，可自由覆寫；運算在本機執行，不設帳號、不寄送；一般試算不儲存，私人資產僅以密文儲存於本機。模擬是情境推演，不是投資報酬或年金給付保證。</div>
 <section class="panel" id="vault">
 <div class="section-title"><h2>🔒 我的台美股資產</h2><p>本機加密 · 不上傳</p></div>
-<div id="vaultGate"><label class="field"><span id="vaultLabel">密碼</span><div class="inputwrap"><input id="vaultPass" type="password" autocomplete="off" placeholder="至少 8 字元"></div></label><label class="field" id="vaultConfirm"><span>確認新密碼</span><div class="inputwrap"><input id="vaultPass2" type="password" autocomplete="new-password"></div></label><button class="btn primary" id="vaultOpen">設定密碼</button></div>
+<div id="vaultGate"><label class="field"><span id="vaultLabel">密碼</span><div class="inputwrap"><input id="vaultPass" type="password" autocomplete="off" placeholder="至少 6 字元"></div></label><label class="field" id="vaultConfirm"><span>確認新密碼</span><div class="inputwrap"><input id="vaultPass2" type="password" autocomplete="new-password"></div></label><button class="btn primary" id="vaultOpen">設定密碼</button> <button class="btn secondary" id="vaultReset" hidden>忘記密碼／重新設定</button></div>
 <div id="vaultBody" hidden>
 <div class="setting-tools"><button class="btn primary" id="vaultQuoteNow">更新股價與匯率</button><label style="font-size:13px;align-self:center"><input type="checkbox" id="vaultQuoteAuto" checked> 每60秒更新</label></div><p class="helper" id="vaultQuoteStatus" aria-live="polite">尚未取得網路報價</p><p class="helper">來源：Yahoo Finance 非官方行情介面，經 cors.dev 轉送。可能延遲或休市；不保證即時成交價，只傳送固定公開股票代號和匯率代號，不傳送股數、成本、密碼。可取消自動更新。</p>
 <p class="helper">可使用下方「匯入現有持股」一次匯入，或逐筆輸入台美股股數、當地幣別股價及台幣成本。美股以美元計價，匯率與股價可自動更新，也可手動修改。</p>
@@ -224,7 +224,7 @@ let key=null,salt=null,busy=false,prior=null,dirty=false,trades=[],quoteBusy=fal
 const random=n=>crypto.getRandomValues(new Uint8Array(n)), b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))), un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const msg=t=>$v('vaultMsg').textContent=t;
 const saved=()=>localStorage.getItem(storage);
-function gate(){const exists=!!saved();$v('vaultConfirm').hidden=exists;$v('vaultOpen').textContent=exists?'解鎖':'設定密碼';$v('vaultLabel').textContent=exists?'輸入資產密碼':'設定資產密碼';$v('vaultExport').disabled=!exists;}
+function gate(){const exists=!!saved();$v('vaultConfirm').hidden=exists;$v('vaultReset').hidden=!exists;$v('vaultOpen').textContent=exists?'解鎖':'設定密碼';$v('vaultLabel').textContent=exists?'輸入資產密碼':'設定資產密碼';$v('vaultExport').disabled=!exists;}
 async function derive(p,s){const raw=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
 function parse(raw){const o=JSON.parse(raw);if(o.v!==1||typeof o.s!=='string'||typeof o.i!=='string'||typeof o.c!=='string'||o.c.length>300000||un(o.s).length!==16||un(o.i).length!==12||un(o.c).length<16)throw Error('備份格式不正確');return o;}
 async function seal(data,k,s){const iv=random(12),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return JSON.stringify({v:1,s:b64(s),i:b64(iv),c:b64(cipher)});}
@@ -254,7 +254,8 @@ $v('vaultQuoteNow').onclick=()=>refreshQuotes(true);
 $v('vaultQuoteAuto').onchange=()=>{scheduleQuotes();if($v('vaultQuoteAuto').checked)refreshQuotes(false);};
 document.addEventListener('visibilitychange',()=>{scheduleQuotes();if(!document.hidden&&key&&$v('vaultQuoteAuto').checked)refreshQuotes(false);});
 
-$v('vaultOpen').onclick=()=>run(async()=>{const p=$v('vaultPass').value,p2=$v('vaultPass2').value;$v('vaultPass').value=$v('vaultPass2').value='';if(saved()){const a=await open(saved(),p);key=a.k;salt=a.s;show(a.data);msg('已解鎖');if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);}else{if(p.length<8||p!==p2)throw Error('密碼至少 8 字元且兩次一致');const s=random(16),k=await derive(p,s),data={fx:1,cash:0,rows:[]};localStorage.setItem(storage,await seal(data,k,s));key=k;salt=s;show(data);gate();msg('請輸入持股及實際匯率，再加密儲存');}});
+$v('vaultReset').onclick=()=>run(async()=>{if(key||!saved())return;if(!confirm('重新設定將刪除本機原有加密持股及交易紀錄。若需要保留，請先取消並下載加密備份。確定繼續？'))return;localStorage.removeItem(storage);$v('vaultPass').value=$v('vaultPass2').value='';gate();msg('原有本機加密資料已清除，請設定新密碼（至少 6 字元）。');});
+$v('vaultOpen').onclick=()=>run(async()=>{const p=$v('vaultPass').value,p2=$v('vaultPass2').value;$v('vaultPass').value=$v('vaultPass2').value='';if(saved()){const a=await open(saved(),p);key=a.k;salt=a.s;show(a.data);msg('已解鎖');if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);}else{if(p.length<6||p!==p2)throw Error('密碼至少 6 字元且兩次一致');const s=random(16),k=await derive(p,s),data={fx:1,cash:0,rows:[]};localStorage.setItem(storage,await seal(data,k,s));key=k;salt=s;show(data);gate();msg('請輸入持股及實際匯率，再加密儲存');}});
 $v('vaultBody').addEventListener('input',e=>{if(e.target.matches('[data-v],#vaultFx,#vaultCash')){if(e.target.id==='vaultFx')delete quoteMeta.FX;const tr=e.target.closest('tr');if(tr&&['code','market','price'].includes(e.target.dataset.v)){const code=tr.querySelector('[data-v=code]').value.trim().toUpperCase(),market=tr.querySelector('[data-v=market]').value;delete quoteMeta[market+':'+code];tr.querySelector('.vaultQuoteTime').textContent='手動／未更新';}changed();}});
 $v('vaultAdd').onclick=()=>{if($v('vaultRows').rows.length<100){row();changed();}};
 $v('vaultSave').onclick=()=>run(async()=>{if(!key)return;const d=read();localStorage.setItem(storage,await seal({fx:d.fx,cash:d.cash,rows:d.rows,trades,quoteMeta},key,salt));dirty=false;msg('已加密儲存');});
