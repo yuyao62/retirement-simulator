@@ -66,7 +66,7 @@
     <label class="field"><span>蒙地卡羅隨機種子</span><div class="inputwrap"><input data-key="seed" type="number" min="1" max="999999999" step="1" value="2026"><small>整數</small></div></label>
     <label class="field"><span>歷史報酬抽樣區塊長度</span><div class="inputwrap"><select data-key="blockLength"><option value="1">1 年（獨立抽樣）</option><option value="5">5 年（保留局部順序）</option></select></div></label>
     <label class="field"><span>抽樣報酬額外扣減</span><div class="inputwrap"><input data-key="mcHaircut" type="number" min="0" max="20" step="0.5" value="0"><small>%</small></div></label>
-    <p class="helper">風險測試固定執行 1,000 次。改變參數後，按「重新計算」即可更新；也會在停止輸入後自動更新。</p>
+    <p class="helper">風險測試固定執行 1,000 次。改變參數後，按「重新計算」即可更新；也會在停止輸入後自動更新。若所有參數及隨機種子不變，重新計算結果相同。</p>
   </section>
   <div class="setting-tools"><button type="button" class="btn primary" id="calculate">↻ 重新計算</button><button type="button" class="btn secondary" id="reset">重設示範值</button><span id="status" class="status" aria-live="polite"></span></div>
 </aside>
@@ -119,7 +119,7 @@ const money=n=>Number.isFinite(n)?'NT$ '+fmt(n):'—';
 const pct=n=>Number.isFinite(n)?(n*100).toFixed(1)+'%':'—';
 const safe=n=>Math.max(0,Math.min(1e15,n));
 const int=n=>Math.round(n);
-let activeChart='total',latest=null,resizeToken;
+let activeChart='total',latest=null,resizeToken,calcCount=0;
 for(let y=2001;y<=2025;y++){const o=document.createElement('option');o.value=y;o.textContent=y+' 年';$('#historicStart').appendChild(o)}
 $('#historicStart').value='2001';defaults.historicStart='2001';
 function getParams(){const p={};for(const f of fields){p[f.dataset.key]=f.tagName==='SELECT'&&['withdrawal','scenario','returnSource'].includes(f.dataset.key)?f.value:Number(f.value)}
@@ -208,11 +208,11 @@ function paint(p,base,comparisons,history,mc){latest={p,base};
  $('#yearRows').innerHTML=base.records.map(o=>`<tr><td>${o.age}${o.retired?'':' · 工作'}</td><td class="${o.r<0?'bad':''}">${pct(o.r)}</td><td>${money(o.living)}</td><td>${money(o.pension)}</td><td>${money(o.need)}</td><td>${money(o.sold)}</td><td>${money(o.cashUsed)}</td><td>${money(o.stock)}</td><td>${money(o.cash)}</td><td class="${o.shortfall>.01?'bad':''}">${money(o.total)}</td></tr>`).join('');
  $('#historySuccess').textContent=pct(history.success);$('#historyWorst').textContent=money(history.worst.final);$('#historyMedian').textContent=money(history.mid);$('#historyWorstYear').textContent=history.worst.year+' 年';
  $('#mcSuccess').textContent=pct(mc.success);$('#mcP10').textContent=money(mc.p10);$('#mcMedian').textContent=money(mc.p50);$('#mcP90').textContent=money(mc.p90);
- paintChart(base.records);$('#status').textContent='計算完成';
+ paintChart(base.records);$('#status').textContent='計算完成 · '+new Date().toLocaleTimeString('zh-TW',{hour12:false})+' · 第 '+(++calcCount)+' 次';
 }
 function recalc(){try{const p=getParams(),base=simulate(p,1),comparisons=[base,simulate(p,2),simulate(p,3)],history=historyScan(p),mc=monteCarlo(p);$('#error').textContent='';paint(p,base,comparisons,history,mc)}catch(e){$('#error').textContent=e.message||'參數錯誤';$('#status').textContent='請修正輸入'}}
 let debounce;for(const f of fields){f.addEventListener('input',()=>{clearTimeout(debounce);$('#status').textContent='待計算';debounce=setTimeout(recalc,350)});f.addEventListener('change',()=>{clearTimeout(debounce);recalc()})}
-$('#calculate').addEventListener('click',recalc);$('#reset').addEventListener('click',()=>{fields.forEach(f=>{f.value=defaults[f.dataset.key]});recalc()});document.querySelectorAll('[data-chart]').forEach(b=>b.addEventListener('click',()=>{activeChart=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('active',x===b));if(latest)paintChart(latest.base.records)}));
+$('#calculate').addEventListener('click',()=>{clearTimeout(debounce);const b=$('#calculate');b.disabled=true;b.textContent='計算中…';$('#status').textContent='正在重新計算';setTimeout(()=>{try{recalc();}finally{b.disabled=false;b.textContent='↻ 重新計算';}},50);});$('#reset').addEventListener('click',()=>{fields.forEach(f=>{f.value=defaults[f.dataset.key]});recalc()});document.querySelectorAll('[data-chart]').forEach(b=>b.addEventListener('click',()=>{activeChart=b.dataset.chart;document.querySelectorAll('[data-chart]').forEach(x=>x.classList.toggle('active',x===b));if(latest)paintChart(latest.base.records)}));
 window.addEventListener('resize',()=>{clearTimeout(resizeToken);resizeToken=setTimeout(()=>{if(latest)paintChart(latest.base.records)},120)});
 $('#downloadCsv').addEventListener('click',()=>{if(!latest)return;const cols=['年齡','年化報酬率','生活費','年金','資產支出需求','股票賣出','現金支出','年末股票','年末現金','年末總資產','當年缺口'];const r=latest.base.records;const data=[cols.join(','),...r.map(x=>[x.age,x.r,x.living,x.pension,x.need,x.sold,x.cashUsed,x.stock,x.cash,x.total,x.shortfall].join(','))].join('\r\n');const blob=new Blob(['\ufeff'+data],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='退休生存模擬_逐年資料.csv';a.click();URL.revokeObjectURL(url)});
 recalc();
