@@ -165,6 +165,8 @@ function simulate(p,strategy=1,series=null,offset=null){
    // Strategy 3: preserve an adjustable cash floor in negative years.
    if(strategy===2){cashUsed=Math.min(cash,need)}
    else if(r<0){const floor=strategy===3?Math.max(0,p.floorYears*need):0;cashUsed=Math.min(need,Math.max(0,cash-floor))}
+   // Emergency fallback: after the selected strategy, available cash covers any stock shortfall.
+   cashUsed+=Math.min(Math.max(0,cash-cashUsed),Math.max(0,need-cashUsed-stock));
    let toSell=need-cashUsed;
    if(r>=0&&strategy!==2&&cash<p.initialCash&&!crashWait)refill=Math.min(p.refillMax,p.initialCash-cash);
    sold=Math.min(stock,toSell+refill);
