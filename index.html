@@ -74,7 +74,7 @@
  <div class="intro"><strong>每位使用者都能輸入自己的金額。</strong> 本站的數字僅供示範，可自由覆寫；一般試算在本機執行且不儲存；私人資產預設本機加密，可自行啟用 Google Drive 加密同步。模擬是情境推演，不是投資報酬或年金給付保證。</div>
 <section class="panel" id="vault">
 <div class="section-title"><h2>🔒 我的台美股資產</h2><p>本機加密 · 選用私人雲端</p></div>
-<div id="vaultGate"><label class="field"><span id="vaultLabel">密碼</span><div class="inputwrap"><input id="vaultPass" type="password" autocomplete="off" placeholder="至少 6 字元"></div></label><label class="field" id="vaultConfirm"><span>確認新密碼</span><div class="inputwrap"><input id="vaultPass2" type="password" autocomplete="new-password"></div></label><button class="btn primary" id="vaultOpen">設定密碼</button> <button class="btn secondary" id="vaultReset" hidden>忘記密碼／重新設定</button></div>
+<div id="vaultGate"><label class="field"><span id="vaultLabel">密碼</span><div class="inputwrap"><input id="vaultPass" type="password" autocomplete="off" placeholder="至少 6 字元"></div></label><label class="field" id="vaultConfirm"><span>確認新密碼</span><div class="inputwrap"><input id="vaultPass2" type="password" autocomplete="new-password"></div></label><button class="btn primary" id="vaultOpen">設定密碼</button> <button class="btn secondary" id="vaultReset" hidden>忘記密碼／重新設定</button> <button class="btn secondary" id="cloudPairCancel" hidden>取消配對</button></div>
 <div id="vaultBody" hidden>
 <div class="setting-tools"><button class="btn primary" id="vaultQuoteNow">更新股價與匯率</button><label style="font-size:13px;align-self:center"><input type="checkbox" id="vaultQuoteAuto" checked> 每60秒更新</label></div><p class="helper" id="vaultQuoteStatus" aria-live="polite">尚未取得網路報價</p><p class="helper">來源：Yahoo Finance 非官方行情介面，經 cors.dev 轉送。可能延遲或休市；不保證即時成交價，只傳送固定公開股票代號和匯率代號，不傳送股數、成本、密碼。可取消自動更新。</p>
 <p class="helper">可使用下方「匯入現有持股」一次匯入，或逐筆輸入台美股股數、當地幣別股價及台幣成本。美股以美元計價，匯率與股價可自動更新，也可手動修改。</p>
@@ -89,11 +89,11 @@
 <div class="setting-tools"><button class="btn secondary" id="vaultExport">下載加密備份</button><button class="btn secondary" id="vaultImport">匯入加密備份</button><input type="file" id="vaultFile" accept=".json,application/json" hidden></div>
 <details id="cloudPanel" style="margin-top:16px;border:1px solid var(--line);padding:14px;border-radius:12px">
 <summary style="font-weight:750;cursor:pointer">☁ Google Drive 雲端同步（選用）</summary>
-<p class="helper">首次在原裝置設定及上傳；其他裝置使用相同網址、同步金鑰和原資產密碼下載。僅傳送加密資產（持股、成本、交易紀錄與匯率）；退休試算其他欄位不會上傳。建議使用長且獨特的資產密碼。</p>
-<label class="field"><span>Apps Script 網頁應用程式網址</span><div class="inputwrap"><input id="cloudUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div></label>
+<p class="helper">原裝置首次完成上傳後，可複製私人配對連結到其他裝置；之後每台裝置只需用原資產密碼解鎖。僅傳送加密資產（持股、成本、交易紀錄與匯率）；退休試算其他欄位不會上傳。建議使用長且獨特的資產密碼。</p>
+<details id="cloudAdvanced" style="margin-top:10px"><summary>首次連線設定（每台裝置只需一次）</summary><label class="field" style="margin-top:10px"><span>Apps Script 網頁應用程式網址</span><div class="inputwrap"><input id="cloudUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div></label>
 <label class="field"><span>同步金鑰（由專用服務產生，請勿公開）</span><div class="inputwrap"><input id="cloudToken" type="password" autocomplete="off" spellcheck="false" maxlength="64" placeholder="64 碼同步金鑰"></div></label>
-<div class="setting-tools"><button type="button" class="btn primary" id="cloudConnect">驗證連線</button><button type="button" class="btn secondary" id="cloudUpload">上傳本機加密資料</button><button type="button" class="btn secondary" id="cloudDownload">下載雲端資料</button><button type="button" class="btn secondary" id="cloudDisconnect">取消連線</button></div>
-<label style="font-size:13px;display:block;margin-top:10px"><input type="checkbox" id="cloudAuto" checked> 解鎖後自動同步（先完成第一次上傳或下載）</label>
+<div class="setting-tools"><button type="button" class="btn primary" id="cloudConnect">驗證連線</button></div></details><div class="setting-tools"><button type="button" class="btn primary" id="cloudPair">配對另一台裝置</button><button type="button" class="btn secondary" id="cloudUpload">上傳本機加密資料</button><button type="button" class="btn secondary" id="cloudDownload">下載雲端資料</button><button type="button" class="btn secondary" id="cloudDisconnect">取消連線</button></div>
+<input id="cloudPairFallback" aria-label="私人配對連結" type="password" readonly hidden style="width:100%;margin-top:8px"><button id="cloudPairClear" class="btn secondary" type="button" hidden>清除連結</button><label style="font-size:13px;display:block;margin-top:10px"><input type="checkbox" id="cloudAuto" checked> 解鎖後自動同步（先完成第一次上傳或下載）</label>
 <p id="cloudStatus" class="helper" aria-live="polite">尚未設定雲端連線</p>
 <p class="helper">自動同步會在儲存及解鎖後檢查，每 60 秒檢查雲端版本；背景行情仍由各裝置更新。若兩端都有變更會停止並請你選擇。此裝置會保存連線網址及同步金鑰；共用電腦請取消連線。<a href="https://github.com/yuyao62/retirement-simulator/blob/main/CLOUD-SETUP.md" target="_blank" rel="noopener noreferrer">首次部署說明</a></p>
 </details>
@@ -236,7 +236,7 @@ let key=null,salt=null,busy=false,prior=null,dirty=false,trades=[],quoteBusy=fal
 const random=n=>crypto.getRandomValues(new Uint8Array(n)), b64=b=>{const bytes=new Uint8Array(b);let out='';for(let i=0;i<bytes.length;i+=16384)out+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(out);}, un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const msg=t=>$v('vaultMsg').textContent=t;
 const saved=()=>localStorage.getItem(storage);
-function gate(){const exists=!!saved();$v('vaultConfirm').hidden=exists;$v('vaultReset').hidden=!exists;$v('vaultOpen').textContent=exists?'解鎖':'設定密碼';$v('vaultLabel').textContent=exists?'輸入資產密碼':'設定資產密碼';$v('vaultExport').disabled=!exists;}
+function gate(){const exists=!!saved(),pairing=!!pendingPair;$v('vaultConfirm').hidden=exists||pairing;$v('vaultReset').hidden=!exists||pairing;$v('cloudPairCancel').hidden=!pairing;$v('vaultOpen').textContent=pairing?'配對並下載':exists?'解鎖':'設定密碼';$v('vaultLabel').textContent=pairing?'輸入原裝置的資產密碼':exists?'輸入資產密碼':'設定資產密碼';$v('vaultExport').disabled=!exists;}
 async function derive(p,s){const raw=await crypto.subtle.importKey('raw',enc.encode(p),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt:s,iterations:600000,hash:'SHA-256'},raw,{name:'AES-GCM',length:256},false,['encrypt','decrypt']);}
 function parse(raw){const o=JSON.parse(raw);if(o.v!==1||typeof o.s!=='string'||typeof o.i!=='string'||typeof o.c!=='string'||o.c.length>300000||un(o.s).length!==16||un(o.i).length!==12||un(o.c).length<16)throw Error('備份格式不正確');return o;}
 async function seal(data,k,s){const iv=random(12),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(JSON.stringify(data)));return JSON.stringify({v:1,s:b64(s),i:b64(iv),c:b64(cipher)});}
@@ -267,7 +267,7 @@ $v('vaultQuoteAuto').onchange=()=>{scheduleQuotes();if($v('vaultQuoteAuto').chec
 document.addEventListener('visibilitychange',()=>{scheduleQuotes();if(!document.hidden&&key&&$v('vaultQuoteAuto').checked)refreshQuotes(false);});
 
 $v('vaultReset').onclick=()=>run(async()=>{if(key||!saved())return;if(!confirm('重新設定將刪除本機原有加密持股及交易紀錄。若需要保留，請先取消並下載加密備份。確定繼續？'))return;localStorage.removeItem(storage);if(cloudCfg){cloudCfg.rev=null;cloudCfg.hash=null;storeCloud();cloudMsg('本機資產已重設；雲端資料仍保留，請手動下載或上傳');}$v('vaultPass').value=$v('vaultPass2').value='';gate();msg('原有本機加密資料已清除，請設定新密碼（至少 6 字元）。');});
-$v('vaultOpen').onclick=()=>run(async()=>{const p=$v('vaultPass').value,p2=$v('vaultPass2').value;$v('vaultPass').value=$v('vaultPass2').value='';if(saved()){const a=await open(saved(),p);key=a.k;salt=a.s;show(a.data);msg('已解鎖');queueCloud();if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);}else{if(p.length<6||p!==p2)throw Error('密碼至少 6 字元且兩次一致');const s=random(16),k=await derive(p,s),data={fx:1,cash:0,rows:[]};localStorage.setItem(storage,await seal(data,k,s));key=k;salt=s;show(data);gate();msg('請輸入持股及實際匯率，再加密儲存');}});
+$v('vaultOpen').onclick=()=>run(async()=>{if(pendingPair){try{await finishPair();}catch(e){cloudMsg('配對未完成；本機資料保留，請重新確認密碼及連線');throw e;}return;}const p=$v('vaultPass').value,p2=$v('vaultPass2').value;$v('vaultPass').value=$v('vaultPass2').value='';if(saved()){const a=await open(saved(),p);key=a.k;salt=a.s;show(a.data);msg('已解鎖');queueCloud();if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);}else{if(p.length<6||p!==p2)throw Error('密碼至少 6 字元且兩次一致');const s=random(16),k=await derive(p,s),data={fx:1,cash:0,rows:[]};localStorage.setItem(storage,await seal(data,k,s));key=k;salt=s;show(data);gate();msg('請輸入持股及實際匯率，再加密儲存');}});
 $v('vaultBody').addEventListener('input',e=>{if(e.target.matches('[data-v],#vaultFx,#vaultCash')){if(e.target.id==='vaultFx')delete quoteMeta.FX;const tr=e.target.closest('tr');if(tr&&['code','market','price'].includes(e.target.dataset.v)){const code=tr.querySelector('[data-v=code]').value.trim().toUpperCase(),market=tr.querySelector('[data-v=market]').value;delete quoteMeta[market+':'+code];tr.querySelector('.vaultQuoteTime').textContent='手動／未更新';}changed();}});
 $v('vaultAdd').onclick=()=>{if($v('vaultRows').rows.length<100){row();changed();}};
 $v('vaultSave').onclick=()=>run(async()=>{if(!key)return;const d=read(),before=saved(),raw=await seal({fx:d.fx,cash:d.cash,rows:d.rows,trades,quoteMeta},key,salt);parse(raw);localStorage.setItem(storage,raw);dirty=false;syncPortfolio();msg('已加密儲存');try{await cloudLocalSaved(before,raw);}catch{cloudMsg('本機儲存成功，雲端狀態更新失敗');}});
@@ -282,7 +282,7 @@ $v('vaultFile').onchange=()=>run(async()=>{const f=$v('vaultFile').files[0];$v('
 const cloudStorage='retirement-vault-cloud-config-v1';
 const cloudURL=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
 const cloudToken=/^[a-f0-9]{64}$/;
-let cloudCfg=null,cloudTimer=null;
+let cloudCfg=null,cloudTimer=null,pendingPair=null;
 const cloudMsg=t=>$v('cloudStatus').textContent=t;
 const cloudHash=async raw=>raw===null?'':Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(raw))),n=>n.toString(16).padStart(2,'0')).join('');
 function loadCloud(){
@@ -379,7 +379,7 @@ $v('cloudConnect').onclick=()=>cloudRun(async()=>{
   const same=cloudCfg&&cloudCfg.url===url&&cloudCfg.token===token;
   const candidate=same?{...cloudCfg,auto:$v('cloudAuto').checked}:{url,token,auto:$v('cloudAuto').checked,rev:null,hash:null,when:null};
   cloudMsg('正在驗證連線…');
-  const remote=await cloudRequest(candidate,'pull');cloudCfg=candidate;storeCloud();
+  const remote=await cloudRequest(candidate,'pull');cloudCfg=candidate;storeCloud();$v('cloudAdvanced').open=false;
   cloudMsg(same&&candidate.rev!==null?'連線已驗證':remote.blob===null?'已連線，雲端尚無資料；請在原裝置先上傳':'已連線，雲端已有資料；請選擇下載或上傳');
   if(same)queueCloud();
 });
@@ -399,11 +399,80 @@ $v('cloudDownload').onclick=()=>cloudRun(async()=>{
 });
 $v('cloudDisconnect').onclick=()=>cloudRun(async()=>{
   if(!confirm('取消本機雲端連線？不會刪除本機或 Google Drive 的加密資料。'))return;
-  localStorage.removeItem(cloudStorage);cloudCfg=null;clearTimeout(cloudTimer);
+  localStorage.removeItem(cloudStorage);cloudCfg=null;pendingPair=null;clearTimeout(cloudTimer);$v('cloudPairClear').click();$v('cloudAdvanced').open=true;gate();
   $v('cloudUrl').value=$v('cloudToken').value='';$v('cloudAuto').checked=true;cloudMsg('已取消本機連線');
 });
 $v('cloudAuto').onchange=()=>{if(cloudCfg){cloudCfg.auto=$v('cloudAuto').checked;storeCloud();if(cloudCfg.auto)queueCloud();else cloudMsg('已停用自動同步；可手動上傳／下載');}};
+// The sync capability stays high-entropy; the owner enters the existing vault PIN.
+// A private setup link carries the connection details in its fragment, not a query string.
+function restoreCloudFields(){
+  $v('cloudUrl').value=cloudCfg?.url||'';
+  $v('cloudToken').value=cloudCfg?.token||'';
+  $v('cloudAuto').checked=cloudCfg?!!cloudCfg.auto:true;
+}
+function readPairLink(){
+  if(!location.hash.startsWith('#retirement-pair='))return;
+  const frag=location.hash.slice('#retirement-pair='.length);
+  // Remove the credential from the visible address and current history entry immediately.
+  try{history.replaceState(history.state,'',location.pathname+location.search);}catch{cloudMsg('無法清除網址中的私人配對資訊；已停止配對，請重新開啟網頁。');return;}
+  try{
+    if(frag.length>1500)throw Error('配對連結格式錯誤');
+    const obj=JSON.parse(decodeURIComponent(frag));
+    if(obj.v!==1||!cloudURL.test(obj.url)||!cloudToken.test(obj.token))throw Error('配對連結格式錯誤');
+    pendingPair={url:obj.url,token:obj.token};
+    $v('cloudPanel').open=true;
+    msg('已取得私人配對資訊，請輸入原本的資產密碼，再按「配對並下載」。');
+    cloudMsg('等待資產密碼驗證；尚未連線或覆蓋任何資料。');
+    gate();
+  }catch(e){cloudMsg(e.message||'配對連結無效');}
+}
+function cancelPair(){
+  pendingPair=null;restoreCloudFields();gate();
+  msg('已取消配對，本機資產未變更');
+  cloudMsg(cloudCfg?'已保留原有雲端設定':'尚未設定雲端連線');
+}
+async function finishPair(){
+  if(!pendingPair)throw Error('沒有待配對的裝置設定');
+  const password=$v('vaultPass').value;
+  $v('vaultPass').value=$v('vaultPass2').value='';
+  if(!password)throw Error('請輸入原本的資產密碼');
+  const candidate={...pendingPair,auto:true,rev:null,hash:null,when:null};
+  cloudMsg('正在驗證雲端加密資產…');
+  const remote=await cloudRequest(candidate,'pull');
+  if(remote.blob===null)throw Error('雲端尚無資產，請先在原裝置完成首次上傳');
+  const a=await open(remote.blob,password);
+  if(!validPortfolio(a.data)||!Array.isArray(a.data.trades||[])||(a.data.trades||[]).length>1000||(a.data.trades||[]).some(t=>!t||typeof t!=='object'))throw Error('雲端資產格式錯誤');
+  if(saved()&&saved()!==remote.blob&&!confirm('這台裝置已有資產資料。確定用雲端資料覆蓋？若需要保留，請先取消配對並下載本機加密備份。')){msg('已取消下載；本機與雲端資料皆保留');return;}
+  if(dirty)throw Error('本機尚有未儲存的資料，配對已停止');
+  localStorage.setItem(storage,remote.blob);
+  cloudCfg=candidate;pendingPair=null;key=a.k;salt=a.s;
+  restoreCloudFields();$v('cloudAdvanced').open=false;show(a.data);gate();
+  await cloudMark(candidate,remote,remote.blob);
+  msg('配對完成！此裝置之後只需輸入原本資產密碼即可解鎖並自動同步。');
+}
+$v('cloudPair').onclick=async()=>{
+  if(!key){cloudMsg('請先解鎖資產');return;}
+  if(!cloudCfg||cloudCfg.rev===null){cloudMsg('請先完成原裝置首次上傳或下載');return;}
+  if(dirty){cloudMsg('請先加密儲存；再建立私人配對連結');return;}
+  if(!confirm('配對連結包含私人同步金鑰。請只透過可信任的私人方式傳到自己的裝置，不可公開、截圖或轉寄給他人。確定複製？'))return;
+  const payload=encodeURIComponent(JSON.stringify({v:1,url:cloudCfg.url,token:cloudCfg.token}));
+  const link=location.origin+location.pathname+'#retirement-pair='+payload;
+  try{
+    if(!navigator.clipboard?.writeText)throw Error('不支援自動複製');
+    await navigator.clipboard.writeText(link);
+    cloudMsg('私人配對連結已複製。另一台裝置開啟後，輸入原資產密碼即可配對。');
+  }catch{
+    const input=$v('cloudPairFallback');input.hidden=false;input.value=link;input.focus();input.select();
+    cloudMsg('請手動複製選取的私人連結；複製完成後按「清除連結」。');
+    $v('cloudPairClear').hidden=false;
+  }
+};
+$v('cloudPairClear').onclick=()=>{$v('cloudPairFallback').value='';$v('cloudPairFallback').hidden=true;$v('cloudPairClear').hidden=true;};
+$v('cloudPairCancel').onclick=cancelPair;
+
 loadCloud();
+$v('cloudAdvanced').open=!cloudCfg;
+readPairLink();
 setInterval(autoCloud,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueCloud();});
 
@@ -411,4 +480,5 @@ window.addEventListener('pagehide',()=>{if(!busy&&key){dirty=false;lock();}});
 try{if(!crypto.subtle)throw Error('此瀏覽器不支援安全加密');gate();}catch(e){msg(e.message);$v('vaultOpen').disabled=true;}
 })();</script>
 </body></html>
+
 
