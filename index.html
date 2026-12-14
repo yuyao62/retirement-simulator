@@ -25,7 +25,7 @@
   [hidden]{display:none!important}</style>
 </head>
 <body>
-<header><div class="container"><div class="eyebrow">RETIREMENT PLANNING LAB · 免費互動工具</div><h1>退休資產生存模擬器</h1><p>輸入自己的本金、退休生活費、年金和投資假設，立即計算退休資產是否足夠，並比較提領與現金預備金策略。所有計算都在你的瀏覽器完成。</p><div class="hero-tags"><span>✓ 任意輸入金額</span><span>✓ 無須登入</span><span>✓ 不上傳個人資料</span><span>✓ 2001–2025 歷史情境</span><span>✓ 1,000 次蒙地卡羅模擬</span></div></div></header>
+<header><div class="container"><div class="eyebrow">RETIREMENT PLANNING LAB · 免費互動工具</div><h1>退休資產生存模擬器</h1><p>輸入自己的本金、退休生活費、年金和投資假設，立即計算退休資產是否足夠，並比較提領與現金預備金策略。所有計算都在你的瀏覽器完成。</p><div class="hero-tags"><span>✓ 任意輸入金額</span><span>✓ 無須登入</span><span>✓ 選用加密雲端同步</span><span>✓ 2001–2025 歷史情境</span><span>✓ 1,000 次蒙地卡羅模擬</span></div></div></header>
 <div class="container layout">
 <aside class="sidebar" id="settings">
   <section class="setting-group"><h2><span>01</span>資產與累積期</h2>
@@ -71,9 +71,9 @@
   <div class="setting-tools"><button type="button" class="btn primary" id="calculate">↻ 重新計算</button><button type="button" class="btn secondary" id="reset">重設示範值</button><span id="status" class="status" aria-live="polite"></span></div>
 </aside>
 <main class="main">
- <div class="intro"><strong>每位使用者都能輸入自己的金額。</strong> 本站的數字僅供示範，可自由覆寫；運算在本機執行，不設帳號、不寄送；一般試算不儲存，私人資產僅以密文儲存於本機。模擬是情境推演，不是投資報酬或年金給付保證。</div>
+ <div class="intro"><strong>每位使用者都能輸入自己的金額。</strong> 本站的數字僅供示範，可自由覆寫；一般試算在本機執行且不儲存；私人資產預設本機加密，可自行啟用 Google Drive 加密同步。模擬是情境推演，不是投資報酬或年金給付保證。</div>
 <section class="panel" id="vault">
-<div class="section-title"><h2>🔒 我的台美股資產</h2><p>本機加密 · 不上傳</p></div>
+<div class="section-title"><h2>🔒 我的台美股資產</h2><p>本機加密 · 選用私人雲端</p></div>
 <div id="vaultGate"><label class="field"><span id="vaultLabel">密碼</span><div class="inputwrap"><input id="vaultPass" type="password" autocomplete="off" placeholder="至少 6 字元"></div></label><label class="field" id="vaultConfirm"><span>確認新密碼</span><div class="inputwrap"><input id="vaultPass2" type="password" autocomplete="new-password"></div></label><button class="btn primary" id="vaultOpen">設定密碼</button> <button class="btn secondary" id="vaultReset" hidden>忘記密碼／重新設定</button></div>
 <div id="vaultBody" hidden>
 <div class="setting-tools"><button class="btn primary" id="vaultQuoteNow">更新股價與匯率</button><label style="font-size:13px;align-self:center"><input type="checkbox" id="vaultQuoteAuto" checked> 每60秒更新</label></div><p class="helper" id="vaultQuoteStatus" aria-live="polite">尚未取得網路報價</p><p class="helper">來源：Yahoo Finance 非官方行情介面，經 cors.dev 轉送。可能延遲或休市；不保證即時成交價，只傳送固定公開股票代號和匯率代號，不傳送股數、成本、密碼。可取消自動更新。</p>
@@ -87,14 +87,24 @@
 <details><summary>匯入現有持股（私人貼上）</summary><p class="helper">貼上持股 JSON，僅在本機讀取，匯入後立即加密儲存。將覆蓋目前持股及交易紀錄。</p><textarea id="vaultPaste" rows="3" style="width:100%;font:inherit" placeholder="貼上私人持股資料"></textarea><button class="btn primary" id="vaultPasteGo">匯入並加密</button></details>
 <details open><summary>新增買賣交易</summary><div class="setting-tools"><select id="vaultTradeMarket" aria-label="市場"><option>TW</option><option>US</option></select><input id="vaultTradeCode" placeholder="股票代號" aria-label="股票代號" style="width:110px"><select id="vaultTradeSide" aria-label="交易方向"><option value="buy">買進</option><option value="sell">賣出</option></select><input id="vaultTradeQty" type="number" min="0" step="any" placeholder="股數" aria-label="交易股數" style="width:105px"><input id="vaultTradePrice" type="number" min="0" step="any" placeholder="成交價" aria-label="成交價" style="width:105px"><input id="vaultTradeFee" type="number" min="0" step="any" placeholder="費用NT$" aria-label="費用台幣" style="width:105px"><button class="btn primary" id="vaultTradeGo">新增並加密儲存</button></div><p class="helper">股數以股為單位（台股兩張即 2,000 股）。買進增加成本，賣出按平均成本扣減；美股成交價依目前設定匯率換算。交易不自動調整其他資產／現金餘額，股價不代表即時報價。</p><div class="table-wrap"><table><thead><tr><th>日期</th><th>市場</th><th>代號</th><th>買賣</th><th>股數</th><th>成交價</th><th>費用NT$</th></tr></thead><tbody id="vaultTrades"></tbody></table></div></details></div>
 <div class="setting-tools"><button class="btn secondary" id="vaultExport">下載加密備份</button><button class="btn secondary" id="vaultImport">匯入加密備份</button><input type="file" id="vaultFile" accept=".json,application/json" hidden></div>
-<p id="vaultMsg" role="status" class="helper"></p><p class="helper">忘記密碼無法還原。請保管加密備份；清除瀏覽器資料會刪除本機副本。此區不連接券商，亦不提供雲端同步。報價服務僅取得公開行情。試算帶入後鎖定會還原原本金額；試算 CSV 不加密。</p></section>
+<details id="cloudPanel" style="margin-top:16px;border:1px solid var(--line);padding:14px;border-radius:12px">
+<summary style="font-weight:750;cursor:pointer">☁ Google Drive 雲端同步（選用）</summary>
+<p class="helper">首次在原裝置設定及上傳；其他裝置使用相同網址、同步金鑰和原資產密碼下載。僅傳送加密資產（持股、成本、交易紀錄與匯率）；退休試算其他欄位不會上傳。建議使用長且獨特的資產密碼。</p>
+<label class="field"><span>Apps Script 網頁應用程式網址</span><div class="inputwrap"><input id="cloudUrl" type="url" inputmode="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></div></label>
+<label class="field"><span>同步金鑰（由專用服務產生，請勿公開）</span><div class="inputwrap"><input id="cloudToken" type="password" autocomplete="off" spellcheck="false" maxlength="64" placeholder="64 碼同步金鑰"></div></label>
+<div class="setting-tools"><button type="button" class="btn primary" id="cloudConnect">驗證連線</button><button type="button" class="btn secondary" id="cloudUpload">上傳本機加密資料</button><button type="button" class="btn secondary" id="cloudDownload">下載雲端資料</button><button type="button" class="btn secondary" id="cloudDisconnect">取消連線</button></div>
+<label style="font-size:13px;display:block;margin-top:10px"><input type="checkbox" id="cloudAuto" checked> 解鎖後自動同步（先完成第一次上傳或下載）</label>
+<p id="cloudStatus" class="helper" aria-live="polite">尚未設定雲端連線</p>
+<p class="helper">自動同步會在儲存及解鎖後檢查，每 60 秒檢查雲端版本；背景行情仍由各裝置更新。若兩端都有變更會停止並請你選擇。此裝置會保存連線網址及同步金鑰；共用電腦請取消連線。<a href="https://github.com/yuyao62/retirement-simulator/blob/main/CLOUD-SETUP.md" target="_blank" rel="noopener noreferrer">首次部署說明</a></p>
+</details>
+<p id="vaultMsg" role="status" class="helper"></p><p class="helper">忘記密碼無法還原。請保管加密備份；清除瀏覽器資料會刪除本機副本。此區不連接券商。雲端同步需自行連線，僅儲存密文。報價服務僅取得公開行情。試算帶入後鎖定會還原原本金額；試算 CSV 不加密。</p></section>
  <div id="error" role="alert"></div>
  <section class="stats" aria-label="模擬摘要"><article class="stat"><div class="label">60 歲起始股票資產</div><div class="value" id="kStock">—</div><div class="note">累積期年初投入複利</div></article><article class="stat"><div class="label">模擬最後一年總資產</div><div class="value accent" id="kEnd">—</div><div class="note" id="kEndNote">目前情境 · 策略 1</div></article><article class="stat"><div class="label">退休期間最低總資產</div><div class="value" id="kLow">—</div><div class="note">股票與現金合計</div></article><article class="stat"><div class="label">退休資產是否足額</div><div class="value" id="kStatus">—</div><div class="note" id="kExhaust">按各年度支出需求判斷</div></article></section>
  <section class="panel"><div class="section-title"><h2>資產變化趨勢</h2><div class="graph-controls"><button type="button" class="switch active" data-chart="total">總資產</button><button type="button" class="switch" data-chart="split">股票與現金</button></div></div><div class="chart-box"><canvas id="assetChart" role="img" aria-label="逐年退休資產變化折線圖"></canvas></div><div class="legend" id="chartLegend"><span style="--c:#007e86">總資產</span></div><p class="table-caption">圖表顯示每年年末資料；模擬最後一年可在左側調整。</p></section>
  <section class="panel"><div class="section-title"><h2>三種現金提領策略比較</h2><p>相同本金、年金、提領方式及市場報酬</p></div><div class="table-wrap"><table><thead><tr><th>指標</th><th>策略 1｜維持預備金</th><th>策略 2｜先用現金</th><th>策略 3｜保留底線</th></tr></thead><tbody id="compareRows"></tbody></table></div><ul class="note-list"><li>策略 1：下跌年優先使用預備金；反彈首年不補回，往後正報酬年依上限逐步補回。</li><li>策略 2：每年先用現金，現金用完才賣股。</li><li>策略 3：負報酬年只使用高於設定底線的預備金；其他支出依市場情況賣股。</li></ul></section>
  <section class="panel"><div class="section-title"><h2>各年度收支明細</h2><button type="button" class="btn secondary" id="downloadCsv">下載 CSV</button></div><div class="table-wrap" style="max-height:440px"><table><thead><tr><th>年齡</th><th>年報酬</th><th>生活費／目標提領</th><th>年金</th><th>自有資產支出需求</th><th>股票賣出</th><th>現金支出</th><th>年末股票</th><th>年末現金</th><th>年末總資產</th></tr></thead><tbody id="yearRows"></tbody></table></div><p class="table-caption">明細顯示策略 1；年金僅在退休且達年金起領年齡後計入。因資產不足而無法支付的金額會在風險狀態列標示。</p></section>
  <section class="panel"><div class="section-title"><h2>風險測試</h2><p>以目前參數、提領方式與策略 1 測試</p></div><div class="risk-layout"><article class="risk-card"><h3>歷史起點輪播 · 25 個起點</h3><strong id="historySuccess">—</strong><small>歷史起點模擬未出現支出缺口的比例</small><dl><dt>最差期末總資產</dt><dd id="historyWorst">—</dd><dt>期末總資產中位數</dt><dd id="historyMedian">—</dd><dt>最差的 60 歲起點年份</dt><dd id="historyWorstYear">—</dd></dl></article><article class="risk-card"><h3>蒙地卡羅 · 1,000 次</h3><strong id="mcSuccess">—</strong><small>從 Excel 所列歷史年度報酬重抽樣的成功比率</small><dl><dt>期末總資產 P10</dt><dd id="mcP10">—</dd><dt>期末總資產中位數</dt><dd id="mcMedian">—</dd><dt>期末總資產 P90</dt><dd id="mcP90">—</dd></dl></article></div><p class="table-caption">抽樣保留原始 Excel 報酬資料作為模擬基礎，不代表未來出現機率，也不包含交易成本、稅負、追蹤誤差及法規改變。</p></section>
- <section class="panel"><div class="section-title"><h2>模型說明與資料邊界</h2></div><ul class="note-list"><li><strong>沿用概念：</strong>參考「退休生存模擬 v11.xlsx」的累積期、退休生活費、年金、三種現金策略、歷史情境及 GK 護欄規則，改寫為可對外開放的前端試算工具。此版為公開網站模型，與原 Excel 細部公式不保證逐格完全相同。</li><li><strong>歷史資料：</strong>保留原工作簿所列 2001–2025 年 VT／全球股市台幣報酬、0050 含息報酬的情境資料；2008 年以前的 VT／全球股市欄不代表真實 VT 基金完整存續績效，需視為歷史代理資料。</li><li><strong>計算時間：</strong>年初提領／投入，再計當年市場報酬；股票與現金分開管理。60 歲前按固定報酬複利；60 歲後若尚未退休，僅承擔報酬、不提領也不再額外投入。</li><li><strong>費用與年金：</strong>固定生活費以 60 歲為基準按通膨上調；4%／5% 以退休當年年初股票額計算首年支出基準，後續以通膨調整；GK 使用退休當年年初股票加現金的提領率，年金作額外收入。</li><li><strong>資料隱私：</strong>所有計算都在瀏覽器中以 JavaScript 完成，本站沒有伺服器、帳號、分析追蹤程式或雲端儲存；私人資產區使用本機加密儲存；CSV 由瀏覽器直接產生。請勿將私人真實金額提交到公開 GitHub 檔案或討論區。</li></ul></section>
+ <section class="panel"><div class="section-title"><h2>模型說明與資料邊界</h2></div><ul class="note-list"><li><strong>沿用概念：</strong>參考「退休生存模擬 v11.xlsx」的累積期、退休生活費、年金、三種現金策略、歷史情境及 GK 護欄規則，改寫為可對外開放的前端試算工具。此版為公開網站模型，與原 Excel 細部公式不保證逐格完全相同。</li><li><strong>歷史資料：</strong>保留原工作簿所列 2001–2025 年 VT／全球股市台幣報酬、0050 含息報酬的情境資料；2008 年以前的 VT／全球股市欄不代表真實 VT 基金完整存續績效，需視為歷史代理資料。</li><li><strong>計算時間：</strong>年初提領／投入，再計當年市場報酬；股票與現金分開管理。60 歲前按固定報酬複利；60 歲後若尚未退休，僅承擔報酬、不提領也不再額外投入。</li><li><strong>費用與年金：</strong>固定生活費以 60 歲為基準按通膨上調；4%／5% 以退休當年年初股票額計算首年支出基準，後續以通膨調整；GK 使用退休當年年初股票加現金的提領率，年金作額外收入。</li><li><strong>資料隱私：</strong>所有計算都在瀏覽器中以 JavaScript 完成，本站沒有內建帳號或分析追蹤程式；私人資產區預設本機加密儲存，可選用自己的 Google Drive 服務同步密文；CSV 由瀏覽器直接產生。請勿將私人真實金額提交到公開 GitHub 檔案或討論區。</li></ul></section>
  <footer class="footer"><strong>退休資產生存模擬器</strong> · 公開免費使用 · 僅供教育與個人規劃試算，非理財建議。<br>資料來源：使用者提供之《退休生存模擬 v11.xlsx》模型及其中 2001–2025 年情境數列（未經獨立驗證）。</footer>
 </main></div>
 <script>
@@ -223,7 +233,7 @@ recalc();
 (()=>{'use strict';
 const $v=id=>document.getElementById(id), storage='retirement-vault-v1', enc=new TextEncoder(), dec=new TextDecoder();
 let key=null,salt=null,busy=false,prior=null,dirty=false,trades=[],quoteBusy=false,quoteTimer=null,quoteMeta={};
-const random=n=>crypto.getRandomValues(new Uint8Array(n)), b64=b=>btoa(String.fromCharCode(...new Uint8Array(b))), un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+const random=n=>crypto.getRandomValues(new Uint8Array(n)), b64=b=>{const bytes=new Uint8Array(b);let out='';for(let i=0;i<bytes.length;i+=16384)out+=String.fromCharCode(...bytes.subarray(i,i+16384));return btoa(out);}, un=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 const msg=t=>$v('vaultMsg').textContent=t;
 const saved=()=>localStorage.getItem(storage);
 function gate(){const exists=!!saved();$v('vaultConfirm').hidden=exists;$v('vaultReset').hidden=!exists;$v('vaultOpen').textContent=exists?'解鎖':'設定密碼';$v('vaultLabel').textContent=exists?'輸入資產密碼':'設定資產密碼';$v('vaultExport').disabled=!exists;}
@@ -241,7 +251,7 @@ function lock(){if(busy)return;if(dirty&&!confirm('未儲存的變更將被捨�
 async function run(fn){if(busy)return;busy=true;try{await fn();}catch(e){msg(e.name==='OperationError'?'密碼錯誤或備份損毀':e.message||'操作失敗');}finally{busy=false;}}
 
 function validPortfolio(d){return d&&Array.isArray(d.rows)&&d.rows.length<=100&&Number.isFinite(d.fx)&&d.fx>0&&Number.isFinite(d.cash)&&d.rows.every(r=>typeof r.code==='string'&&r.code.trim()&&r.code.length<=32&&['TW','US'].includes(r.market)&&[r.qty,r.price,r.cost].every(n=>Number.isFinite(n)&&n>=0));}
-async function persist(d){const data={fx:d.fx,cash:d.cash,rows:d.rows,trades:d.trades||[],quoteMeta:d.quoteMeta||{}};if(!validPortfolio(data))throw Error('持股格式錯誤');if(data.trades.length>1000)throw Error('交易紀錄已達上限，請先備份');localStorage.setItem(storage,await seal(data,key,salt));show(data);}
+async function persist(d,backgroundQuote=false){const data={fx:d.fx,cash:d.cash,rows:d.rows,trades:d.trades||[],quoteMeta:d.quoteMeta||{}};if(!validPortfolio(data))throw Error('持股格式錯誤');if(data.trades.length>1000)throw Error('交易紀錄已達上限，請先備份');const before=saved(),raw=await seal(data,key,salt);parse(raw);localStorage.setItem(storage,raw);show(data);try{await cloudLocalSaved(before,raw,backgroundQuote);}catch{cloudMsg('本機儲存成功，雲端狀態更新失敗');}}
 $v('vaultPasteGo').onclick=()=>run(async()=>{if(!key)return;const raw=$v('vaultPaste').value;if(raw.length>50000)throw Error('資料過大');const d=JSON.parse(raw);if(!validPortfolio(d))throw Error('持股資料格式不正確');if(($v('vaultRows').rows.length||trades.length)&&!confirm('確定覆蓋現有持股與交易紀錄？'))return;await persist({...d,trades:[],quoteMeta:{}});$v('vaultPaste').value='';msg('持股已匯入並加密儲存');if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);});
 $v('vaultTradeGo').onclick=()=>run(async()=>{if(!key)return;const d=read(),market=$v('vaultTradeMarket').value,code=$v('vaultTradeCode').value.trim().toUpperCase(),side=$v('vaultTradeSide').value,qty=$v('vaultTradeQty').valueAsNumber,price=$v('vaultTradePrice').valueAsNumber,fee=$v('vaultTradeFee').value===''?0:$v('vaultTradeFee').valueAsNumber;if(!code||code.length>32||!(qty>0)||!(price>0)||!Number.isFinite(fee)||fee<0)throw Error('請確認股票代號、股數、成交價與費用');let r=d.rows.find(x=>x.market===market&&x.code.toUpperCase()===code);const tradeCost=qty*price*(market==='US'?d.fx:1);if(side==='buy'){if(!r){r={code,market,qty:0,price,cost:0};d.rows.push(r);}r.cost+=tradeCost+fee;r.qty+=qty;r.price=price;}else{if(!r||qty>r.qty+1e-9)throw Error('賣出股數超過持股');r.cost*=Math.max(0,(r.qty-qty)/r.qty);r.qty=Math.max(0,r.qty-qty);r.price=price;}const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());delete d.quoteMeta[market+':'+code];await persist({...d,trades:[...trades,{date,market,code,side,qty,price,fee,fx:d.fx}]});for(const id of ['vaultTradeQty','vaultTradePrice','vaultTradeFee'])$v(id).value='';msg('交易已新增，股數與成本已更新並加密儲存');});
 
@@ -251,24 +261,154 @@ const timeText=t=>Number.isFinite(t)&&t>0?new Date(t*1000).toLocaleString('zh-TW
 function paintQuoteTimes(){for(const tr of $v('vaultRows').rows){const code=tr.querySelector('[data-v=code]').value.trim().toUpperCase().replace(/\.TW$/,''),market=tr.querySelector('[data-v=market]').value,m=quoteMeta[market+':'+code];tr.querySelector('.vaultQuoteTime').textContent=m?timeText(m.time):'手動／未更新';}}
 async function getQuote(symbol){const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);try{const endpoint='https://proxy.cors.dev/https://query1.finance.yahoo.com/v8/finance/chart/'+encodeURIComponent(symbol)+'?range=1d&interval=1d';const res=await fetch(endpoint,{credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});if(!res.ok)throw Error('行情服務無法連線');const obj=await res.json(),m=obj?.chart?.result?.[0]?.meta;if(!m||!(m.regularMarketPrice>0)||!Number.isFinite(m.regularMarketPrice)||!(m.regularMarketTime>0)||String(m.symbol).toUpperCase()!==symbol.toUpperCase())throw Error('無有效行情');return {price:m.regularMarketPrice,time:m.regularMarketTime,currency:m.currency};}finally{clearTimeout(timeout);}}
 function scheduleQuotes(){clearTimeout(quoteTimer);if(key&&$v('vaultQuoteAuto').checked&&!document.hidden)quoteTimer=setTimeout(()=>refreshQuotes(false),60000);}
-async function refreshQuotes(manual=false){if(!key||busy||quoteBusy||document.hidden){scheduleQuotes();return;}if(dirty){$v('vaultQuoteStatus').textContent='有未儲存的變更，請先加密儲存再更新報價。';scheduleQuotes();return;}let d;try{d=read();}catch{scheduleQuotes();return;}if(!d.rows.length){scheduleQuotes();return;}const session=key,signature=JSON.stringify(d);quoteBusy=true;$v('vaultQuoteNow').disabled=true;$v('vaultQuoteStatus').textContent='正在取得公開股價及匯率…';try{const all=await Promise.allSettled(Object.entries(quoteSymbols).map(async ([id,symbol])=>[id,await getQuote(symbol)]));if(key!==session)return;if(busy||dirty||JSON.stringify(read())!==signature){$v('vaultQuoteStatus').textContent='資料已變更，本次行情未覆蓋。';return;}const found=Object.fromEntries(all.filter(x=>x.status==='fulfilled').map(x=>x.value)),missing=[];let count=0;for(const r of d.rows){const id=r.market+':'+r.code.toUpperCase().replace(/\.TW$/,''),q=found[id];if(q&&q.currency===(r.market==='TW'?'TWD':'USD')&&(!quoteMeta[id]||q.time>=quoteMeta[id].time)){r.price=q.price;quoteMeta[id]=q;count++;}else missing.push(r.code);}const fx=found.FX;if(fx&&fx.price>0&&fx.currency==='TWD'&&(!quoteMeta.FX||fx.time>=quoteMeta.FX.time)){d.fx=fx.price;quoteMeta.FX=fx;count++;}else missing.push('USD/TWD');if(count){busy=true;try{d.quoteMeta=quoteMeta;await persist(d);if($v('vaultLink').checked)syncPortfolio();}finally{busy=false;}}$v('vaultQuoteStatus').textContent='查詢 '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})+' ｜ 更新 '+count+' 項'+(quoteMeta.FX?' ｜ 匯率行情 '+timeText(quoteMeta.FX.time):'')+(missing.length?' ｜ 未更新（保留原值）：'+missing.join('、'):' ｜ 行情可能延遲／休市');}catch{$v('vaultQuoteStatus').textContent='報價更新失敗，保留原有價格及匯率。';}finally{quoteBusy=false;$v('vaultQuoteNow').disabled=false;scheduleQuotes();}}
+async function refreshQuotes(manual=false){if(!key||busy||quoteBusy||document.hidden){scheduleQuotes();return;}if(dirty){$v('vaultQuoteStatus').textContent='有未儲存的變更，請先加密儲存再更新報價。';scheduleQuotes();return;}let d;try{d=read();}catch{scheduleQuotes();return;}if(!d.rows.length){scheduleQuotes();return;}const session=key,signature=JSON.stringify(d);quoteBusy=true;$v('vaultQuoteNow').disabled=true;$v('vaultQuoteStatus').textContent='正在取得公開股價及匯率…';try{const all=await Promise.allSettled(Object.entries(quoteSymbols).map(async ([id,symbol])=>[id,await getQuote(symbol)]));if(key!==session)return;if(busy||dirty||JSON.stringify(read())!==signature){$v('vaultQuoteStatus').textContent='資料已變更，本次行情未覆蓋。';return;}const found=Object.fromEntries(all.filter(x=>x.status==='fulfilled').map(x=>x.value)),missing=[];let count=0;for(const r of d.rows){const id=r.market+':'+r.code.toUpperCase().replace(/\.TW$/,''),q=found[id];if(q&&q.currency===(r.market==='TW'?'TWD':'USD')&&(!quoteMeta[id]||q.time>=quoteMeta[id].time)){r.price=q.price;quoteMeta[id]=q;count++;}else missing.push(r.code);}const fx=found.FX;if(fx&&fx.price>0&&fx.currency==='TWD'&&(!quoteMeta.FX||fx.time>=quoteMeta.FX.time)){d.fx=fx.price;quoteMeta.FX=fx;count++;}else missing.push('USD/TWD');if(count){busy=true;try{d.quoteMeta=quoteMeta;await persist(d,!manual);if($v('vaultLink').checked)syncPortfolio();}finally{busy=false;}}$v('vaultQuoteStatus').textContent='查詢 '+new Date().toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false})+' ｜ 更新 '+count+' 項'+(quoteMeta.FX?' ｜ 匯率行情 '+timeText(quoteMeta.FX.time):'')+(missing.length?' ｜ 未更新（保留原值）：'+missing.join('、'):' ｜ 行情可能延遲／休市');}catch{$v('vaultQuoteStatus').textContent='報價更新失敗，保留原有價格及匯率。';}finally{quoteBusy=false;$v('vaultQuoteNow').disabled=false;scheduleQuotes();}}
 $v('vaultQuoteNow').onclick=()=>refreshQuotes(true);
 $v('vaultQuoteAuto').onchange=()=>{scheduleQuotes();if($v('vaultQuoteAuto').checked)refreshQuotes(false);};
 document.addEventListener('visibilitychange',()=>{scheduleQuotes();if(!document.hidden&&key&&$v('vaultQuoteAuto').checked)refreshQuotes(false);});
 
-$v('vaultReset').onclick=()=>run(async()=>{if(key||!saved())return;if(!confirm('重新設定將刪除本機原有加密持股及交易紀錄。若需要保留，請先取消並下載加密備份。確定繼續？'))return;localStorage.removeItem(storage);$v('vaultPass').value=$v('vaultPass2').value='';gate();msg('原有本機加密資料已清除，請設定新密碼（至少 6 字元）。');});
-$v('vaultOpen').onclick=()=>run(async()=>{const p=$v('vaultPass').value,p2=$v('vaultPass2').value;$v('vaultPass').value=$v('vaultPass2').value='';if(saved()){const a=await open(saved(),p);key=a.k;salt=a.s;show(a.data);msg('已解鎖');if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);}else{if(p.length<6||p!==p2)throw Error('密碼至少 6 字元且兩次一致');const s=random(16),k=await derive(p,s),data={fx:1,cash:0,rows:[]};localStorage.setItem(storage,await seal(data,k,s));key=k;salt=s;show(data);gate();msg('請輸入持股及實際匯率，再加密儲存');}});
+$v('vaultReset').onclick=()=>run(async()=>{if(key||!saved())return;if(!confirm('重新設定將刪除本機原有加密持股及交易紀錄。若需要保留，請先取消並下載加密備份。確定繼續？'))return;localStorage.removeItem(storage);if(cloudCfg){cloudCfg.rev=null;cloudCfg.hash=null;storeCloud();cloudMsg('本機資產已重設；雲端資料仍保留，請手動下載或上傳');}$v('vaultPass').value=$v('vaultPass2').value='';gate();msg('原有本機加密資料已清除，請設定新密碼（至少 6 字元）。');});
+$v('vaultOpen').onclick=()=>run(async()=>{const p=$v('vaultPass').value,p2=$v('vaultPass2').value;$v('vaultPass').value=$v('vaultPass2').value='';if(saved()){const a=await open(saved(),p);key=a.k;salt=a.s;show(a.data);msg('已解鎖');queueCloud();if($v('vaultQuoteAuto').checked)setTimeout(()=>refreshQuotes(false),0);}else{if(p.length<6||p!==p2)throw Error('密碼至少 6 字元且兩次一致');const s=random(16),k=await derive(p,s),data={fx:1,cash:0,rows:[]};localStorage.setItem(storage,await seal(data,k,s));key=k;salt=s;show(data);gate();msg('請輸入持股及實際匯率，再加密儲存');}});
 $v('vaultBody').addEventListener('input',e=>{if(e.target.matches('[data-v],#vaultFx,#vaultCash')){if(e.target.id==='vaultFx')delete quoteMeta.FX;const tr=e.target.closest('tr');if(tr&&['code','market','price'].includes(e.target.dataset.v)){const code=tr.querySelector('[data-v=code]').value.trim().toUpperCase(),market=tr.querySelector('[data-v=market]').value;delete quoteMeta[market+':'+code];tr.querySelector('.vaultQuoteTime').textContent='手動／未更新';}changed();}});
 $v('vaultAdd').onclick=()=>{if($v('vaultRows').rows.length<100){row();changed();}};
-$v('vaultSave').onclick=()=>run(async()=>{if(!key)return;const d=read();localStorage.setItem(storage,await seal({fx:d.fx,cash:d.cash,rows:d.rows,trades,quoteMeta},key,salt));dirty=false;syncPortfolio();msg('已加密儲存');});
+$v('vaultSave').onclick=()=>run(async()=>{if(!key)return;const d=read(),before=saved(),raw=await seal({fx:d.fx,cash:d.cash,rows:d.rows,trades,quoteMeta},key,salt);parse(raw);localStorage.setItem(storage,raw);dirty=false;syncPortfolio();msg('已加密儲存');try{await cloudLocalSaved(before,raw);}catch{cloudMsg('本機儲存成功，雲端狀態更新失敗');}});
 function syncPortfolio(){if(!key||!$v('vaultLink').checked)return;try{const d=read();if(!d.rows.length||d.total<0)return;const f=document.querySelector('[data-key="initialStock"]');if(prior===null)prior=f.value;f.value=Math.round(d.total);recalc();}catch{}}
 $v('vaultLink').onchange=()=>{if($v('vaultLink').checked)syncPortfolio();else if(prior!==null){const f=document.querySelector('[data-key="initialStock"]');f.value=prior;prior=null;recalc();}};
 $v('vaultApply').onclick=()=>{try{const d=read();if(d.total<0)throw Error('淨資產不可為負');const f=document.querySelector('[data-key="initialStock"]');if(prior===null)prior=f.value;f.value=Math.round(d.total);recalc();msg('已帶入目前投資資產；鎖定時將還原');}catch(e){msg(e.message);}};
 $v('vaultLock').onclick=lock;
 $v('vaultExport').onclick=()=>run(async()=>{if(dirty)throw Error('請先加密儲存');const raw=saved();if(!raw)throw Error('尚未建立資產');parse(raw);const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='retirement-assets-encrypted.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
 $v('vaultImport').onclick=()=>{if(key){msg('請先鎖定再匯入');return;}$v('vaultFile').click();};
-$v('vaultFile').onchange=()=>run(async()=>{const f=$v('vaultFile').files[0];$v('vaultFile').value='';if(!f)return;if(f.size>400000)throw Error('備份過大');const raw=await f.text();parse(raw);const p=$v('vaultPass').value;$v('vaultPass').value=$v('vaultPass2').value='';if(!p)throw Error('請先輸入備份密碼，再選擇備份檔');const a=await open(raw,p);if(saved()&&!confirm('確定覆蓋本機加密資產？'))return;localStorage.setItem(storage,raw);key=a.k;salt=a.s;show(a.data);gate();msg('備份已驗證並匯入');});
+$v('vaultFile').onchange=()=>run(async()=>{const f=$v('vaultFile').files[0];$v('vaultFile').value='';if(!f)return;if(f.size>400000)throw Error('備份過大');const raw=await f.text();parse(raw);const p=$v('vaultPass').value;$v('vaultPass').value=$v('vaultPass2').value='';if(!p)throw Error('請先輸入備份密碼，再選擇備份檔');const a=await open(raw,p);if(saved()&&!confirm('確定覆蓋本機加密資產？'))return;localStorage.setItem(storage,raw);key=a.k;salt=a.s;show(a.data);gate();msg('備份已驗證並匯入');if(cloudCfg){cloudCfg.rev=null;cloudCfg.hash=null;storeCloud();cloudMsg('已匯入本機備份；請手動選擇上傳或下載以重新建立同步版本');}});
+// Optional private cloud sync. Encrypted vault JSON only; no simulation parameters.
+const cloudStorage='retirement-vault-cloud-config-v1';
+const cloudURL=/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/;
+const cloudToken=/^[a-f0-9]{64}$/;
+let cloudCfg=null,cloudTimer=null;
+const cloudMsg=t=>$v('cloudStatus').textContent=t;
+const cloudHash=async raw=>raw===null?'':Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',enc.encode(raw))),n=>n.toString(16).padStart(2,'0')).join('');
+function loadCloud(){
+  try{const c=JSON.parse(localStorage.getItem(cloudStorage)||'null');if(c&&cloudURL.test(c.url)&&cloudToken.test(c.token)){cloudCfg=c;$v('cloudUrl').value=c.url;$v('cloudToken').value=c.token;$v('cloudAuto').checked=!!c.auto;cloudMsg(c.rev===null?'已連線，請先選擇上傳或下載':'已連線 · '+(c.when?new Date(c.when).toLocaleString('zh-TW'):'尚未同步'));}}
+  catch{cloudMsg('無法讀取同步設定');}
+}
+function storeCloud(){localStorage.setItem(cloudStorage,JSON.stringify(cloudCfg));}
+async function cloudRequest(cfg,action,extra={}){
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),25000);
+  try{
+    const res=await fetch(cfg.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({action,token:cfg.token,...extra}),credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal});
+    if(!res.ok)throw Error('雲端連線失敗（HTTP '+res.status+'）');
+    const out=await res.json();
+    if(!out.ok)throw Error(out.error||'同步服務拒絕請求');
+    if(typeof out.revision!=='string'||(action==='pull'&&out.blob!==null&&typeof out.blob!=='string'))throw Error('雲端回傳格式錯誤');
+    if(action==='pull'&&out.blob!==null)parse(out.blob);
+    return out;
+  }catch(e){if(e.name==='AbortError')throw Error('雲端連線逾時，請重試');if(e instanceof SyntaxError||e instanceof TypeError)throw Error('無法連線，請確認 Apps Script 已部署為網頁應用程式及金鑰正確');throw e;}
+  finally{clearTimeout(timer);}
+}
+async function cloudRun(fn,silent=false){
+  if(busy){if(!silent)cloudMsg('正在處理其他操作，請稍後重試');return;}
+  busy=true;
+  try{await fn();}catch(e){cloudMsg(e.name==='OperationError'?'密碼不符或雲端備份無法解密':(e.message||'雲端同步失敗')+'；本機資料保留。');}finally{busy=false;}
+}
+function cloudReady(){
+  if(!cloudCfg)throw Error('請先設定並驗證雲端連線');
+  if(dirty)throw Error('請先加密儲存尚未儲存的變更');
+  return cloudCfg;
+}
+async function cloudMark(cfg,out,raw){
+  cfg.rev=out.revision;cfg.hash=await cloudHash(raw);cfg.when=out.updatedAt||new Date().toISOString();storeCloud();
+  cloudMsg('已同步 · '+new Date(cfg.when).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}));
+}
+async function cloudPush(cfg,remote,raw){
+  if(!raw)throw Error('本機沒有可上傳的加密資產');
+  parse(raw);
+  const out=await cloudRequest(cfg,'push',{expectedRevision:remote.revision,blob:raw});
+  await cloudMark(cfg,out,raw);
+}
+async function decryptCloud(raw,password){
+  if(!key)return open(raw,password);
+  const o=parse(raw);
+  if(o.s!==b64(salt))throw Error('雲端使用不同的加密金鑰，請先鎖定，再輸入雲端資產密碼下載');
+  const data=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(o.i)},key,un(o.c))));
+  if(!validPortfolio(data)||!Array.isArray(data.trades||[])||(data.trades||[]).length>1000)throw Error('雲端資料格式錯誤');
+  return {k:key,s:salt,data};
+}
+async function cloudPull(cfg,remote,manual){
+  if(remote.blob===null)throw Error('雲端尚無資料，請先在原裝置上傳');
+  const current=saved();
+  if(current===remote.blob){await cloudMark(cfg,remote,current);return;}
+  let password='';
+  if(!key){
+    if(!manual)throw Error('請先解鎖資產');
+    password=$v('vaultPass').value;
+    if(!password)throw Error('請在上方密碼欄輸入雲端資產密碼，再按下載');
+  }
+  const a=await decryptCloud(remote.blob,password);
+  if(!validPortfolio(a.data)||!Array.isArray(a.data.trades||[])||(a.data.trades||[]).length>1000||(a.data.trades||[]).some(t=>!t||typeof t!=='object'))throw Error('雲端資料格式錯誤');
+  if(manual&&current&&!confirm('下載將覆蓋本機加密資產與交易紀錄。確定使用雲端版本？建議先下載加密備份。'))return;
+  if(dirty)throw Error('本機尚有未儲存變更，下載已停止');
+  localStorage.setItem(storage,remote.blob);key=a.k;salt=a.s;
+  $v('vaultPass').value=$v('vaultPass2').value='';
+  show(a.data);gate();await cloudMark(cfg,remote,remote.blob);msg('已驗證並下載雲端加密資產');
+}
+async function autoCloud(){
+  if(!cloudCfg||!cloudCfg.auto||cloudCfg.rev===null||!key||dirty||document.hidden||busy||quoteBusy)return;
+  await cloudRun(async()=>{
+    const cfg=cloudReady(),raw=saved(),localHash=await cloudHash(raw),remote=await cloudRequest(cfg,'pull');
+    if(remote.revision===cfg.rev){
+      if(raw&&localHash!==cfg.hash)await cloudPush(cfg,remote,raw);
+      else if(!raw&&remote.blob!==null)cloudMsg('本機資產已清除，請手動下載雲端備份');
+      else cloudMsg('已同步 · '+(cfg.when?new Date(cfg.when).toLocaleString('zh-TW',{timeZone:'Asia/Taipei'}):''));
+    }else if(localHash===cfg.hash&&remote.blob!==null){
+      await cloudPull(cfg,remote,false);
+    }else{
+      cloudMsg('⚠ 本機與雲端都有變更；請先備份，再手動選擇上傳或下載。自動同步暫停。');
+    }
+  },true);
+}
+function queueCloud(){clearTimeout(cloudTimer);if(cloudCfg&&cloudCfg.auto&&cloudCfg.rev!==null)cloudTimer=setTimeout(autoCloud,500);}
+async function cloudLocalSaved(before,after,backgroundQuote=false){
+  if(!cloudCfg||cloudCfg.rev===null)return;
+  // Background quotes update the local cache but do not treat that cache as a portfolio edit.
+  if(backgroundQuote&&cloudCfg.hash===await cloudHash(before)){
+    cloudCfg.hash=await cloudHash(after);storeCloud();return;
+  }
+  queueCloud();
+}
+$v('cloudConnect').onclick=()=>cloudRun(async()=>{
+  const url=$v('cloudUrl').value.trim(),token=$v('cloudToken').value.trim().toLowerCase();
+  if(!cloudURL.test(url)||!cloudToken.test(token))throw Error('請輸入 Apps Script 的 /exec 網址與 64 碼同步金鑰');
+  const same=cloudCfg&&cloudCfg.url===url&&cloudCfg.token===token;
+  const candidate=same?{...cloudCfg,auto:$v('cloudAuto').checked}:{url,token,auto:$v('cloudAuto').checked,rev:null,hash:null,when:null};
+  cloudMsg('正在驗證連線…');
+  const remote=await cloudRequest(candidate,'pull');cloudCfg=candidate;storeCloud();
+  cloudMsg(same&&candidate.rev!==null?'連線已驗證':remote.blob===null?'已連線，雲端尚無資料；請在原裝置先上傳':'已連線，雲端已有資料；請選擇下載或上傳');
+  if(same)queueCloud();
+});
+$v('cloudUpload').onclick=()=>cloudRun(async()=>{
+  const cfg=cloudReady(),raw=saved();
+  if(!key)throw Error('請先解鎖資產，再上傳加密資料');
+  if(!raw)throw Error('尚未建立資產資料');
+  cloudMsg('正在讀取雲端版本…');
+  const remote=await cloudRequest(cfg,'pull');
+  if(remote.blob!==null&&remote.revision!==cfg.rev&&remote.blob!==raw&&!confirm('雲端已有不同版本。確定以目前本機加密資料覆蓋？建議先保留兩端備份。')){cloudMsg('已取消上傳，兩端資料皆保留');return;}
+  if(remote.blob===raw){await cloudMark(cfg,remote,raw);return;}
+  await cloudPush(cfg,remote,raw);
+});
+$v('cloudDownload').onclick=()=>cloudRun(async()=>{
+  const cfg=cloudReady();cloudMsg('正在讀取雲端加密資料…');
+  await cloudPull(cfg,await cloudRequest(cfg,'pull'),true);
+});
+$v('cloudDisconnect').onclick=()=>cloudRun(async()=>{
+  if(!confirm('取消本機雲端連線？不會刪除本機或 Google Drive 的加密資料。'))return;
+  localStorage.removeItem(cloudStorage);cloudCfg=null;clearTimeout(cloudTimer);
+  $v('cloudUrl').value=$v('cloudToken').value='';$v('cloudAuto').checked=true;cloudMsg('已取消本機連線');
+});
+$v('cloudAuto').onchange=()=>{if(cloudCfg){cloudCfg.auto=$v('cloudAuto').checked;storeCloud();if(cloudCfg.auto)queueCloud();else cloudMsg('已停用自動同步；可手動上傳／下載');}};
+loadCloud();
+setInterval(autoCloud,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)queueCloud();});
+
 window.addEventListener('pagehide',()=>{if(!busy&&key){dirty=false;lock();}});
 try{if(!crypto.subtle)throw Error('此瀏覽器不支援安全加密');gate();}catch(e){msg(e.message);$v('vaultOpen').disabled=true;}
 })();</script>
 </body></html>
+
