@@ -46,19 +46,21 @@
     .vault-holdings [data-v][type=number]{appearance:textfield;-moz-appearance:textfield}
     .vault-holdings [data-v][type=number]::-webkit-inner-spin-button,.vault-holdings [data-v][type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
     .vault-holdings .btn,.vault-trade-list .btn{max-width:100%;padding:7px 9px;white-space:normal;overflow-wrap:anywhere}
-    @container holdings (max-width:1020px){
-      .vault-holdings table,.vault-holdings tbody{display:block}
-      .vault-holdings thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-      .vault-holdings tr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:12px;border-bottom:1px solid var(--line)}
-      .vault-holdings tr:last-child{border-bottom:0}
-      .vault-holdings td{display:block;min-width:0;border:0;padding:0;text-align:left;overflow-wrap:anywhere}
-      .vault-holdings td::before{content:attr(data-label);display:block;font-size:11px;color:#446275;font-weight:700;margin-bottom:4px}
-      .vault-holdings td:nth-child(7),.vault-holdings td:nth-child(8),.vault-holdings td:nth-child(9){font-weight:700}
-      .vault-holdings [data-v]{font-size:13px}
+    /* Compact holdings: keep each ticker on one line. On very narrow screens the table scrolls horizontally. */
+    .vault-holdings table{min-width:740px;white-space:nowrap;font-size:12px}
+    .vault-holdings :is(th,td){padding:6px 3px;white-space:nowrap;overflow-wrap:normal}
+    .vault-holdings th{font-size:11px}
+    .vault-holdings th:nth-child(1){width:8%}.vault-holdings th:nth-child(2){width:6%}.vault-holdings th:nth-child(3){width:10%}.vault-holdings th:nth-child(4){width:8%}.vault-holdings th:nth-child(5){width:16%}.vault-holdings th:nth-child(6){width:14%}.vault-holdings th:nth-child(7),.vault-holdings th:nth-child(8){width:12%}.vault-holdings th:nth-child(9){width:7.5%}.vault-holdings th:nth-child(10){width:6.5%}
+    .vault-holdings [data-v]{padding:5px 4px;font-size:12px;height:31px}
+    .vault-holdings .vaultQuoteTime{font-size:11px}
+    .vault-holdings .vaultValue,.vault-holdings .vaultProfit,.vault-holdings .vaultRate{font-weight:650}
+    .vault-holdings .btn{padding:5px 4px;font-size:11px;white-space:nowrap}
+    @container holdings (max-width:900px){
+      .vault-holdings table{font-size:11px}
+      .vault-holdings th,.vault-holdings [data-v],.vault-holdings .vaultQuoteTime,.vault-holdings .btn{font-size:10.5px}
+      .vault-holdings :is(th,td){padding:5px 2px}
+      .vault-holdings [data-v]{padding:3px 2px}
     }
-    @container holdings (max-width:720px){.vault-holdings tr{grid-template-columns:repeat(3,minmax(0,1fr))}}
-    @container holdings (max-width:470px){.vault-holdings tr{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @container holdings (max-width:250px){.vault-holdings tr{grid-template-columns:minmax(0,1fr)}}
     @container trades (max-width:700px){
       .vault-trade-list table,.vault-trade-list tbody{display:block}
       .vault-trade-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
