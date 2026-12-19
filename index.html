@@ -88,6 +88,7 @@
     #actionToast[data-tone="success"]{background:#08766c}
     #actionToast[data-tone="warning"]{background:#9b512b}
     @media(prefers-reduced-motion:reduce){.btn.action-pressed,.switch.action-pressed,.btn[data-working]::before{animation:none}}
+    .vault-cash-line{display:flex;align-items:flex-end;gap:8px}.vault-cash-line .field{flex:1;min-width:0;margin-bottom:0}.vault-cash-line .btn{min-height:41px;white-space:nowrap}.vault-cash-line{margin-bottom:12px}@media(max-width:360px){.vault-cash-line{flex-wrap:wrap}.vault-cash-line .field{flex-basis:100%}.vault-cash-line .btn{width:100%}}
   </style>
 </head>
 <body>
@@ -145,7 +146,7 @@
 <div class="setting-tools"><button class="btn primary" id="vaultQuoteNow">更新股價與匯率</button><label style="font-size:13px;align-self:center"><input type="checkbox" id="vaultQuoteAuto" checked> 每60秒更新</label></div><p class="helper" id="vaultQuoteStatus" aria-live="polite">尚未取得網路報價</p><p class="helper">來源：Yahoo Finance 非官方行情介面，經 cors.dev 轉送。可能延遲或休市；不保證即時成交價，只傳送固定公開股票代號和匯率代號，不傳送股數、成本、密碼。可取消自動更新。</p>
 <p class="helper">可使用下方「匯入現有持股」一次匯入，或逐筆輸入台美股股數、當地幣別股價及台幣成本。美股以美元計價，匯率與股價可自動更新，也可手動修改。</p>
 <label class="field"><span>美元兌台幣匯率</span><div class="inputwrap"><input id="vaultFx" type="number" min="0.01" step="0.00001"></div></label>
-<label class="field"><span>其他台幣資產／負餘額（可負數）</span><div class="inputwrap"><input id="vaultCash" type="number" step="any"></div></label>
+<div class="vault-cash-line"><label class="field"><span>其他台幣資產／負餘額（可負數）</span><div class="inputwrap"><input id="vaultCash" type="number" step="any"></div></label><button type="button" id="vaultCashZero" class="btn secondary">歸零並儲存</button></div>
 <div class="table-wrap vault-holdings"><table><thead><tr><th>代號</th><th>市場</th><th>股數</th><th>股價</th><th>報價時間</th><th>成本 NT$</th><th>市值 NT$</th><th>未實現損益</th><th>報酬率</th><th></th></tr></thead><tbody id="vaultRows"></tbody></table></div>
 <div class="setting-tools"><button class="btn secondary" id="vaultAdd">＋ 新增持股</button><button class="btn primary" id="vaultSave">加密儲存</button><button class="btn secondary" id="vaultApply">帶入退休試算</button><label style="align-self:center;font-size:13px"><input type="checkbox" id="vaultLink" checked> 自動連動退休試算</label><button class="btn secondary" id="vaultLock">鎖定</button></div>
 <p id="vaultTotal" aria-live="polite"></p>
@@ -348,6 +349,7 @@ $v('vaultOpen').onclick=()=>run(async()=>{if(sharedMode){const p=$v('vaultPass')
 $v('vaultBody').addEventListener('input',e=>{if(e.target.matches('[data-v],#vaultFx,#vaultCash')){if(e.target.id==='vaultFx')delete quoteMeta.FX;const tr=e.target.closest('tr');if(tr&&['code','market','price'].includes(e.target.dataset.v)){const code=tr.querySelector('[data-v=code]').value.trim().toUpperCase(),market=tr.querySelector('[data-v=market]').value;delete quoteMeta[market+':'+code];tr.querySelector('.vaultQuoteTime').textContent='手動／未更新';}changed();}});
 $v('vaultFx').addEventListener('change',()=>{const el=$v('vaultFx'),n=el.valueAsNumber;if(Number.isFinite(n)&&n>0){const formatted=n.toFixed(5);el.value=formatted;if(Number(formatted)!==n)changed();}});
 $v('vaultAdd').onclick=()=>{if($v('vaultRows').rows.length<100){row();changed();msg('已新增持股欄位，請填寫後加密儲存');}else msg('持股已達 100 筆上限');};
+$v('vaultCashZero').onclick=()=>withAction($v('vaultCashZero'),()=>run(async()=>{if(!key)return;if(dirty)throw Error('請先加密儲存目前未儲存的變更，再執行歸零');const d=read();if(d.cash===0){msg('其他台幣資產／負餘額已是 0，無需修改');return;}if(!confirm('將其他台幣資產／負餘額由 '+money(d.cash)+' 歸零並加密儲存？\n只修改此欄，持股、成本、交易紀錄及退休現金預備金保持不變。'))return;await persist({...d,cash:0});msg('其他台幣資產／負餘額已歸零並已加密儲存');}),'儲存中…');
 $v('vaultSave').onclick=()=>run(async()=>{if(!key)return;const d=read(),before=saved(),raw=await seal({fx:d.fx,cash:d.cash,rows:d.rows,trades,quoteMeta},key,salt);parse(raw);localStorage.setItem(storage,raw);dirty=false;syncPortfolio();msg('已加密儲存');try{await cloudLocalSaved(before,raw);}catch{cloudMsg('本機儲存成功，雲端狀態更新失敗');}});
 function syncPortfolio(){if(!key||!$v('vaultLink').checked)return;try{const d=read();if(!d.rows.length||d.total<0)return;const f=document.querySelector('[data-key="initialStock"]');if(prior===null)prior=f.value;f.value=Math.round(d.total);recalc();}catch{}}
 $v('vaultLink').onchange=()=>{if($v('vaultLink').checked)syncPortfolio();else if(prior!==null){const f=document.querySelector('[data-key="initialStock"]');f.value=prior;prior=null;recalc();}};
